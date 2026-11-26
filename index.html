@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Diana Dahre — Mentoria | A Clínica que se Sustenta</title>
+<meta name="description" content="Mentoria de Diana Dahre, psicanalista com +23 anos de clínica. Como conseguir pacientes, como atender, como abordar casos clínicos e Teoria Freudiana Crítica na Edição Standard Brasileira, Imago, Vol. 1 ao 24.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --paper-alt:#F4F1EA; --ink:#0B0B0B; --muted:#5C5851; --faint:#8A857D;
+  --wine:#6E1423; --wine-deep:#4A0E18;
+  --field:#7A1626; --field-deep:#4E0D19;
+  --orange:#AE4715;
+  --line:#0B0B0B; --line-soft:#E3DED3;
+  /* three voices — Franklin shouts the poster, Newsreader reads the book,
+     Plex Mono files the archive */
+  --head:"Libre Franklin", "Arial Narrow", Helvetica, sans-serif;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --mono:"IBM Plex Mono", Consolas, "Courier New", monospace;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#0E0E0E; --paper-alt:#141414; --ink:#F4F1EA; --muted:#A9A49A; --faint:#7D786E; --wine:#D98E9A; --wine-deep:#E8B3BC; --line:#F4F1EA; --line-soft:#2B2B28; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-optical-sizing:auto;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--ink);text-decoration-color:var(--wine);text-underline-offset:3px;transition:color .25s ease,text-decoration-color .25s ease}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--head);text-transform:uppercase;margin:0;font-weight:800;line-height:.98;letter-spacing:-.015em}
+::selection{background:var(--wine);color:#fff}
+
+/* layout — strict grid, left aligned */
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+section{padding:104px 0 112px;border-top:2px solid var(--line)}
+
+/* sections as color chapters — flat fields from her palette, one accent each.
+   Local variables are remapped per field so every component follows. */
+.sec-alt{background:var(--paper-alt)}
+.sec-orange{background:var(--orange);border-top:none;color:#FFF6EC;
+  --ink:#FFF6EC; --muted:rgba(255,241,227,.86); --faint:rgba(255,241,227,.62);
+  --line:#FFF6EC; --line-soft:rgba(255,246,236,.32); --wine:#1C0D05; --wine-deep:#000000}
+.sec-black{background:#0B0B0B;border-top:none;color:#F4F1EA;
+  --ink:#F4F1EA; --muted:#A9A49A; --faint:#7D786E;
+  --line:#F4F1EA; --line-soft:#2B2B28; --wine:#D97B3F; --wine-deep:#EBA96E}
+.sec-wine{background:#57101D;border-top:none;color:#FFFFFF;
+  --ink:#FFFFFF; --muted:rgba(255,255,255,.84); --faint:rgba(255,255,255,.58);
+  --line:#FFFFFF; --line-soft:rgba(255,255,255,.30); --wine:#E79A5B; --wine-deep:#F2BC8A}
+.sec-black .book-cover{background:#6E1423}
+
+/* reveal — quiet fade for sections; fade + small rise for inner blocks.
+   Content is visible by default; JS adds .will only when it can reveal it. */
+.reveal{opacity:1}
+.reveal.will{opacity:0;transition:opacity 1s ease}
+.reveal.will.in{opacity:1}
+.rise{opacity:1}
+.rise.will{opacity:0;transform:translateY(16px);transition:opacity .85s ease,transform .85s var(--ease)}
+.rise.will.in{opacity:1;transform:none}
+
+/* topbar — part of the poster field */
+.topbar{background:var(--field);color:#fff}
+.topbar-in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:22px 0 4px}
+.brand{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:0;text-transform:uppercase;color:#fff;text-decoration:none;line-height:.9}
+.brand small{display:block;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:6px}
+.nav{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}
+.nav a{color:#fff;text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent;transition:border-color .25s ease}
+.nav a:hover{border-bottom-color:#fff}
+.nav a.cta{border-bottom:1px solid #fff}
+
+/* buttons — flat, typographic */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 20px;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--paper) !important;font-family:var(--mono);border-radius:0;transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.btn:hover{background:var(--wine);border-color:var(--wine)}
+.btn-ghost{background:transparent;color:var(--ink) !important;border-color:var(--ink)}
+.btn-ghost:hover{background:transparent;border-color:var(--wine);color:var(--wine) !important}
+/* buttons on the poster field */
+.btn-light{background:#fff;border-color:#fff;color:var(--field) !important}
+.btn-light:hover{background:transparent;border-color:#fff;color:#fff !important}
+.btn-outline-w{background:transparent;border-color:rgba(255,255,255,.85);color:#fff !important}
+.btn-outline-w:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff !important}
+
+/* HERO — the poster: one flat field, one divan, one name */
+.hero{position:relative;overflow:hidden;background:var(--field);color:#fff}
+.hero-bg{position:absolute;inset:0;z-index:0;cursor:pointer;animation:heroFade 1.8s ease both;background-size:cover;background-position:center}
+.hero-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1) brightness(.92)}
+.hero-tint{position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--field-deep);mix-blend-mode:multiply}
+.hero-field{position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--field);opacity:.8}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+.poster-wrap{position:relative;z-index:2;pointer-events:none;animation:heroFade 1.4s ease .2s both;padding:26px 0 72px}
+.poster-wrap a,.poster-wrap button{pointer-events:auto}
+.poster-meta{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:14px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.poster{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;margin-top:44px;align-items:start}
+.poster-fig{margin:0;max-width:620px}
+.poster-fig img{width:100%;height:auto;animation:divaIn 1.6s var(--ease) .35s both}
+@keyframes divaIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.poster-line{font-size:clamp(20px,2.3vw,25px);line-height:1.42;font-weight:500;margin:36px 0 0;max-width:600px}
+.poster-line strong{font-weight:700}
+.poster-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.poster-side{display:flex;justify-content:flex-end}
+.poster-title{writing-mode:vertical-rl;font-size:clamp(80px,13.5vh,150px);font-weight:900;line-height:.94;letter-spacing:-.01em;color:#fff;white-space:nowrap;text-transform:uppercase}
+
+/* stats — quiet strip under the poster */
+.stats-band{border-bottom:2px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px 30px 0;border-right:1px solid var(--line-soft)}
+.stat:last-child{border-right:none;padding-right:0}
+.stat.rise.will{transition-delay:calc(var(--i,0)*80ms)}
+.stat b{font-family:var(--head);font-size:30px;display:block;line-height:1;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.stat span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--muted);display:block;margin-top:8px;line-height:1.5}
+
+/* section head — number + title, like a poster index */
+.sec-head{display:grid;grid-template-columns:72px 1fr;gap:20px;margin-bottom:56px;align-items:start}
+.sec-num{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--wine);border-top:6px solid var(--wine);padding-top:10px;line-height:1}
+.sec-head h2{font-size:clamp(34px,5vw,56px)}
+.sec-head p{color:var(--muted);font-size:17px;margin:16px 0 0;max-width:620px;line-height:1.7}
+.sec-head .hero-ctas{margin-top:22px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+
+/* prose — set like a book page */
+.prose{max-width:680px}
+.prose p{margin:0 0 18px;font-size:17.5px;line-height:1.75}
+.prose p.muted{color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+
+/* definition list */
+.dlist{border-top:1px solid var(--line)}
+.dlist > div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.dlist dt{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:5px}
+.dlist dd{margin:0;font-size:16px}
+
+/* themes list */
+.themes{margin-top:72px}
+.themes > h3{font-size:24px;margin-bottom:6px}
+.theme-row{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.theme-row:first-of-type{border-top:1px solid var(--line);margin-top:16px}
+.theme-row h4{font-size:16px;letter-spacing:-.01em;padding-top:2px}
+.theme-row p{margin:0;font-size:16px;color:var(--muted)}
+
+/* modules */
+.expand-all{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;border-bottom:1px solid var(--wine);color:var(--wine);cursor:pointer;padding:6px 0;margin-top:20px;transition:color .25s ease}
+.expand-all:hover{color:var(--wine-deep)}
+.module{border-top:1px solid var(--line)}
+.module:last-of-type{border-bottom:1px solid var(--line)}
+.module-head{width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:24px 0;display:flex;gap:20px;align-items:baseline;color:var(--ink);font-family:inherit;min-height:56px}
+.mod-num{font-family:var(--mono);font-size:34px;line-height:1;color:var(--ink);font-weight:500;flex-shrink:0;width:44px;padding-top:2px}
+.module-head h3{font-size:clamp(22px,3.2vw,30px);flex:1;transition:color .25s ease}
+.module-head:hover h3{color:var(--wine)}
+.module-head h3 small{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.chevron{flex-shrink:0;font-size:22px;line-height:1;font-weight:400;transition:transform .4s ease}
+.module.open .chevron{transform:rotate(45deg)}
+.module-body{display:none;padding:4px 0 32px 64px}
+.module.open .module-body{display:block;animation:bodyIn .45s ease both}
+@keyframes bodyIn{from{opacity:0}to{opacity:1}}
+.module-body ol{margin:0;padding:0;list-style:none}
+.module-body li{padding:14px 0;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:44px 1fr;gap:12px}
+.module-body li:first-child{border-top:none}
+.lesson-code{font-family:var(--mono);font-weight:600;font-size:13.5px;padding-top:3px}
+.module-body li strong{display:block;font-size:16.5px}
+.module-body li p{margin:3px 0 0;font-size:15.5px;color:var(--muted)}
+.module-body > p.intro{margin:0 0 8px;font-size:16px;color:var(--muted)}
+
+/* book */
+.book-grid{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:start}
+.book-cover{background:var(--wine);color:#fff;padding:36px 28px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+@media(prefers-color-scheme:dark){.book-cover{background:#3A0E18}}
+.sec-black .book-cover{background:#6E1423}
+.book-cover .bc-top{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.85}
+.book-cover h3{font-family:var(--head);text-transform:none;letter-spacing:-.01em;font-size:34px;line-height:1.08;color:#fff;font-weight:800}
+.book-cover h3 em{display:block;font-family:var(--serif);font-size:18px;font-weight:500;font-style:italic;margin-top:12px;line-height:1.45}
+.book-cover .bc-author{font-family:var(--mono);font-size:14px;font-weight:600;border-top:1px solid rgba(255,255,255,.4);padding-top:16px;text-transform:uppercase;letter-spacing:.1em}
+.book-cover .bc-year{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.12em;opacity:.75;margin-top:5px;text-transform:uppercase}
+
+/* frames — real stills from her videos, poster treatment */
+.frames{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-bottom:16px}
+.frames figure{margin:0;padding:20px 20px 22px 0}
+.frames figure + figure{border-left:1px solid var(--line-soft);padding-left:20px}
+.frames a{display:block}
+.frames img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .6s ease}
+.frames a:hover img,.frames a:focus-visible img{filter:grayscale(0) contrast(1)}
+.frames figcaption{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;margin-top:12px;color:var(--muted)}
+.frames figcaption i{font-style:normal;color:var(--wine)}
+
+/* media — table rows */
+.media-row{display:grid;grid-template-columns:210px 1fr;gap:28px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+.media-row:first-of-type{border-top:1px solid var(--line)}
+.media-row .tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;line-height:1.6;padding-top:3px}
+.media-row .tag i{display:block;font-style:normal;color:var(--wine)}
+.media-row h3{font-size:19px;margin:0 0 6px;transition:color .25s ease}
+.media-row:hover h3{color:var(--wine)}
+.media-row p{margin:0;font-size:16px;color:var(--muted);max-width:640px}
+.media-foot{margin-top:22px;font-size:16px;color:var(--muted)}
+
+/* formato */
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.step b{font-family:var(--mono);font-size:22px;font-weight:500;padding-top:2px}
+.step h3{font-size:18px;margin-bottom:4px}
+.step p{margin:0;font-size:16px;color:var(--muted)}
+.forwhom{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:72px}
+.forwhom h3{font-size:24px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+
+/* FAQ */
+.faq{margin-top:72px}
+.faq > h3{font-size:24px;margin-bottom:10px}
+.faq details{border-bottom:1px solid var(--line-soft)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:17px;min-height:52px;display:flex;align-items:center;list-style:none;transition:color .25s ease}
+.faq summary:hover{color:var(--wine)}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:0;padding:0 0 20px;color:var(--muted);font-size:16px;max-width:640px}
+
+/* CTA — black block, wine used once as the rule */
+.cta-band{background:var(--ink);color:var(--paper);padding:88px 0}
+.cta-band .cta-rule{width:56px;height:6px;background:var(--wine);border:none;margin:0 0 24px}
+@media(prefers-color-scheme:dark){.cta-band{background:#000}}
+.cta-band h2{color:var(--paper);font-size:clamp(32px,5vw,54px);max-width:640px}
+.cta-band p{color:color-mix(in srgb, var(--paper) 72%, transparent);max-width:540px;margin-top:18px}
+.cta-band .btn{background:var(--paper);color:var(--ink) !important;border-color:var(--paper)}
+.cta-band .btn:hover{background:var(--wine);border-color:var(--wine);color:#fff !important}
+.cta-band .btn-ghost{background:transparent;color:var(--paper) !important;border-color:color-mix(in srgb, var(--paper) 55%, transparent)}
+.cta-band .btn-ghost:hover{border-color:var(--wine);color:var(--wine) !important;background:transparent}
+.cta-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb, var(--paper) 65%, transparent);margin:0 0 14px}
+
+/* video modal — slow fade only */
+.vmodal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,8,.92);opacity:0;transition:opacity .5s ease}
+.vmodal[hidden]{display:none}
+.vmodal.shown{opacity:1}
+.vmodal-box{position:relative;width:min(920px,100%);background:#000;border:1px solid rgba(255,255,255,.25);padding:12px;opacity:0;transition:opacity .5s ease .05s}
+.vmodal.shown .vmodal-box{opacity:1}
+.vmodal-box video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.vmodal-cap{margin:10px 4px 2px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.vmodal-close{position:absolute;top:-14px;right:-14px;z-index:2;width:44px;height:44px;border:1px solid #fff;background:var(--wine);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;border-radius:0;transition:background-color .3s ease}
+.vmodal-close:hover{background:var(--wine-deep)}
+@media(max-width:560px){.vmodal{padding:12px}.vmodal-close{top:-12px;right:-4px}}
+
+footer{padding:36px 0 48px;border-top:2px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
+footer a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--wine);transition:color .25s ease}
+footer a:hover{color:var(--wine)}
+
+@media(max-width:900px){
+  .book-grid,.forwhom,.two-col{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-right:none;border-bottom:1px solid var(--line-soft);padding-bottom:18px}
+  .module-body{padding-left:0}
+  .nav a:not(.cta){display:none}
+  .media-row{grid-template-columns:1fr;gap:6px}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-num{border-top:none;border-left:6px solid var(--wine);padding-top:0;padding-left:10px}
+  /* poster stacks: name on top, horizontal; divan below */
+  .poster{display:flex;flex-direction:column;gap:0;margin-top:36px}
+  .poster-side{order:-1;justify-content:flex-start;margin-bottom:32px}
+  .poster-title{writing-mode:horizontal-tb;font-size:clamp(54px,15vw,84px);line-height:.96;white-space:normal}
+  .poster-fig{max-width:none}
+  .frames{grid-template-columns:1fr}
+  .frames figure{padding:18px 0 20px}
+  .frames figure + figure{border-left:none;border-top:1px solid var(--line-soft);padding-left:0}
+}
+@media(max-width:560px){
+  .wrap{padding:0 20px}
+  .topbar-in{flex-wrap:wrap;row-gap:8px;padding-bottom:0}
+  .nav{width:100%}
+  section{padding:64px 0 72px}
+  .poster-wrap{padding:20px 0 56px}
+  .poster-meta{flex-wrap:wrap;row-gap:4px}
+  .poster-ctas .btn{flex:1 1 100%}
+  .dlist > div{grid-template-columns:1fr;gap:3px}
+  .theme-row{grid-template-columns:1fr;gap:4px}
+  .step{grid-template-columns:48px 1fr}
+  .module-body li{grid-template-columns:38px 1fr}
+  .cta-band{padding:64px 0}
+  .cta-band .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.reveal.will,.rise,.rise.will{opacity:1;transform:none;transition:none}
+  .hero-bg,.poster-wrap,.poster-fig img,.module.open .module-body{animation:none}
+  .vmodal,.vmodal-box,.chevron,.frames img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="#topo">Diana Dahre<small>Psicanalista · Mentoria</small></a>
+  <nav class="nav" aria-label="Navegação">
+    <a href="#sobre">Sobre</a><a href="#mentoria">Mentoria</a><a href="#livro">O livro</a><a href="#midia">Na mídia</a><a href="#formato">Formato</a>
+    <a class="cta" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendar conversa</a>
+  </nav>
+</div></header>
+
+<main id="topo">
+<!-- HERO — PÔSTER -->
+<div class="hero">
+  <div class="hero-bg" data-open-highlights role="button" tabindex="0" aria-label="Assistir ao vídeo de highlights de Diana Dahre, com som" title="Clique para ver os highlights com som">
+    <video id="bgVideo" muted loop playsinline preload="none" poster="assets/poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="assets/fundo-mobile.webm" type="video/webm" media="(max-width: 700px)">
+      <source src="assets/fundo-mobile.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="assets/fundo-web.webm" type="video/webm">
+      <source src="assets/fundo-web.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-tint" aria-hidden="true"></div>
+  <div class="hero-field" aria-hidden="true"></div>
+  <div class="wrap poster-wrap">
+    <div class="poster-meta"><span>Mentoria — Psicanalistas, psicólogos, terapeutas</span><span>Ed. 01</span></div>
+    <div class="poster">
+      <div class="poster-main">
+        <figure class="poster-fig">
+          <img class="diva-cut" src="assets/diva-recorte.webp" srcset="assets/diva-recorte-m.webp 720w, assets/diva-recorte.webp 1180w" sizes="(max-width: 900px) 100vw, 620px" width="1180" height="1263" alt="O divã de Freud isolado sobre o fundo vinho: coberto de tapetes persas, com almofadas de veludo e o tapete pendurado atrás dele, sem parede nem piso" fetchpriority="high" decoding="async">
+        </figure>
+        <p class="poster-line">A clínica que se sustenta: <strong>pacientes, escuta, caso e Freud lido criticamente.</strong></p>
+        <div class="poster-ctas">
+          <a class="btn btn-light" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendar análise inicial — 30 min</a>
+          <button class="btn btn-outline-w" type="button" data-open-highlights><svg width="10" height="12" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg>Ver highlights</button>
+        </div>
+      </div>
+      <div class="poster-side"><h1 class="poster-title">Diana Dahre</h1></div>
+    </div>
+  </div>
+</div>
+
+<!-- NÚMEROS -->
+<div class="stats-band"><div class="wrap">
+  <div class="stats" role="list">
+    <div class="stat rise" role="listitem" style="--i:0"><b>+23 anos</b><span>de clínica psicanalítica</span></div>
+    <div class="stat rise" role="listitem" style="--i:1"><b>Brasil — Suécia</b><span>atendimento online, pelo mundo</span></div>
+    <div class="stat rise" role="listitem" style="--i:2"><b>4.033</b><span>seguidores no Instagram</span></div>
+    <div class="stat rise" role="listitem" style="--i:3"><b>904</b><span>publicações em @dianadahre_</span></div>
+  </div>
+</div></div>
+
+<!-- 01 SOBRE — papel -->
+<section id="sobre" class="reveal"><div class="wrap">
+  <div class="sec-head rise"><span class="sec-num">01</span><div><h2>Quem é Diana Dahre</h2></div></div>
+  <div class="two-col rise">
+    <div class="prose">
+      <p>Mary Laura Diana Dahre é psicanalista. Mora na Suécia e, de lá, cuida de brasileiros espalhados pelo mundo: gente que migrou, recomeçou, e carrega a distância dentro da própria história.</p>
+      <p>São mais de 23 anos escutando ansiedade, depressão e relacionamentos. No Instagram, fala direto para a câmera, sem julgamento e sem fórmula pronta: sobre o brasileiro no exterior, o esgotamento de quem não consegue parar, a pessoa boa que ultrapassa o próprio limite, o medo de amar depois de uma separação e o corpo que não lê datas no calendário quando precisa descansar.</p>
+      <p class="muted">Essa mesma clínica, construída paciente a paciente, é a matéria desta mentoria. Não um método importado: o que funcionou, o que falhou e o que sustenta uma prática ao longo de duas décadas.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-ghost" href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener">Instagram — @dianadahre_</a>
+        <a class="btn btn-ghost" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendar análise inicial</a>
+      </div>
+    </div>
+    <dl class="dlist" style="margin-top:0">
+      <div><dt>Formação</dt><dd>Psicanalista; Mestrado em Psicanálise, Universidad Argentina John F. Kennedy</dd></div>
+      <div><dt>Clínica</dt><dd>+23 anos cuidando de brasileiros pelo mundo</dd></div>
+      <div><dt>Base</dt><dd>Suécia, atendimento online no exterior</dd></div>
+      <div><dt>Temas</dt><dd>Ansiedade, depressão e relacionamentos</dd></div>
+      <div><dt>Pesquisa</dt><dd>Autora de estudo sobre poliamor (2013), citado em tese da UNIFESP (2016)</dd></div>
+      <div><dt>TV</dt><dd>Apresentadora na ESTOTV, ao lado de Rubén Torrego; comentarista recorrente de TV entre 2016 e 2018 (RedeTV, Record, RIT TV, Rede Gospel)</dd></div>
+    </dl>
+  </div>
+
+  <div class="themes rise">
+    <h3>Os temas que ela escuta todos os dias</h3>
+    <div class="theme-row"><h4>Brasileiros no exterior</h4><p>Imigração, recomeço em outra língua e a solidão de quem constrói a vida longe de casa.</p></div>
+    <div class="theme-row"><h4>Burnout e fadiga social</h4><p>Esgotamento, cansaço que o descanso não resolve e a dificuldade de parar.</p></div>
+    <div class="theme-row"><h4>Limites</h4><p>A pessoa boa que diz sim para tudo e ultrapassa o próprio limite até adoecer.</p></div>
+    <div class="theme-row"><h4>Relacionamentos</h4><p>Vínculos, separações e novas formas de amar, incluindo a não-monogamia.</p></div>
+    <div class="theme-row"><h4>Medo de amar</h4><p>O medo de perder a paz conquistada depois de uma separação e de abrir espaço para alguém.</p></div>
+    <div class="theme-row"><h4>Descanso e corpo</h4><p>O corpo que não lê datas: por que parar também é trabalho psíquico.</p></div>
+  </div>
+</div></section>
+
+<!-- 02 MENTORIA — laranja queimado -->
+<section id="mentoria" class="reveal sec-orange"><div class="wrap">
+  <div class="sec-head rise"><span class="sec-num">02</span><div><h2>Estrutura da mentoria</h2>
+    <p>Quatro módulos, na ordem em que uma clínica se constrói. Primeiro ela precisa existir no mundo. Depois, sustentar a escuta. Depois, ler casos. E, por baixo de tudo, Freud lido na fonte, com crítica.</p>
+    <button class="expand-all" id="toggleAll" type="button">Expandir todos os módulos</button></div>
+  </div>
+
+  <article class="module rise open" data-module>
+    <button class="module-head" type="button" aria-expanded="true"><span class="mod-num">1</span><h3>Como conseguir pacientes<small>A clínica existe no mundo</small></h3><span class="chevron">+</span></button>
+    <div class="module-body"><ol>
+      <li><span class="lesson-code">1.1</span><div><strong>Posicionamento: quem você escuta, para quem você fala</strong><p>A partir da experiência dela: mais de 23 anos, brasileiros pelo mundo, um nicho claro que nasceu da clínica real, não de um plano de marketing.</p></div></li>
+      <li><span class="lesson-code">1.2</span><div><strong>Presença pública sem virar coach</strong><p>Conteúdo que nasce da clínica — limites, burnout, relacionamentos, imigração — do jeito que ela faz no @dianadahre_: direto, acolhedor, sem promessa milagrosa.</p></div></li>
+      <li><span class="lesson-code">1.3</span><div><strong>A análise inicial de 30 minutos</strong><p>Como oferecer, conduzir e converter a primeira conversa em processo, sem vender terapia como produto.</p></div></li>
+      <li><span class="lesson-code">1.4</span><div><strong>Indicação e permanência</strong><p>Por que um paciente fica, por que indica outro, e a ética do boca a boca que sustenta uma agenda por anos.</p></div></li>
+      <li><span class="lesson-code">1.5</span><div><strong>Plataforma e rotina comercial simples</strong><p>Mentorfy, agenda e Instagram organizados numa rotina leve, que não rouba o tempo da clínica.</p></div></li>
+    </ol></div>
+  </article>
+
+  <article class="module rise" data-module>
+    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">2</span><h3>Como atender<small>O setting e a escuta</small></h3><span class="chevron">+</span></button>
+    <div class="module-body"><ol>
+      <li><span class="lesson-code">2.1</span><div><strong>Primeira sessão</strong><p>Contrato, enquadre, honorários, faltas, e as diferenças entre online e presencial, ditas com clareza desde o início.</p></div></li>
+      <li><span class="lesson-code">2.2</span><div><strong>Escuta psicanalítica</strong><p>Associação livre e atenção flutuante na prática. E o que não fazer: aconselhar, julgar, fechar o sentido cedo demais.</p></div></li>
+      <li><span class="lesson-code">2.3</span><div><strong>Transferência e contratransferência</strong><p>Como elas aparecem no atendimento real e o que fazer com o que o paciente desperta em você.</p></div></li>
+      <li><span class="lesson-code">2.4</span><div><strong>Tempo, silêncio e fim da sessão</strong><p>Manejo do tempo, do silêncio, da interrupção e do encerramento, sem rigidez e sem improviso.</p></div></li>
+      <li><span class="lesson-code">2.5</span><div><strong>Atendimento online e no exterior</strong><p>Fuso, língua, cultura e a solidão do imigrante. A especialidade dela, vivida de dentro, da Suécia para o mundo.</p></div></li>
+    </ol></div>
+  </article>
+
+  <article class="module rise" data-module>
+    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">3</span><h3>Como abordar casos clínicos<small>Do relato ao caso</small></h3><span class="chevron">+</span></button>
+    <div class="module-body"><ol>
+      <li><span class="lesson-code">3.1</span><div><strong>Como ouvir um caso</strong><p>Demanda, sintoma, repetição: escutar o que retorna, não só o que é contado.</p></div></li>
+      <li><span class="lesson-code">3.2</span><div><strong>Construção do caso</strong><p>Da narrativa à hipótese: direção do tratamento e o ponto de impasse onde o trabalho trava.</p></div></li>
+      <li><span class="lesson-code">3.3</span><div><strong>Relacionamentos e não-monogamia</strong><p>Casos de poliamor e novas configurações amorosas, a partir do livro e da pesquisa dela sobre o tema (2013).</p></div></li>
+      <li><span class="lesson-code">3.4</span><div><strong>Ansiedade, depressão, burnout e limites</strong><p>Os temas centrais da clínica dela, trabalhados como caso, não como diagnóstico de manual.</p></div></li>
+      <li><span class="lesson-code">3.5</span><div><strong>Supervisão de casos dos alunos</strong><p>Apresentação, discussão coletiva e devolutiva dela, sem expor a identidade de nenhum paciente.</p></div></li>
+    </ol></div>
+  </article>
+
+  <article class="module rise" data-module>
+    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">4</span><h3>Teoria Freudiana Crítica<small>Freud lido na Edição Standard Brasileira — Imago, Vol. 1 ao 24</small></h3><span class="chevron">+</span></button>
+    <div class="module-body">
+      <p class="intro">Base única do módulo: as <strong style="color:var(--ink)">Obras Completas de Freud, Edição Standard Brasileira, Editora Imago, Volumes 1 ao 24</strong>. Leitura crítica, no texto. Não é resumo de apostila.</p>
+      <ol>
+      <li><span class="lesson-code">4.1</span><div><strong>Volumes 1 a 3 — Origens</strong><p>Os Estudos sobre a Histeria e o nascimento da interpretação como método.</p></div></li>
+      <li><span class="lesson-code">4.2</span><div><strong>Volumes 4 e 5 — O sonho e o cotidiano</strong><p>A Interpretação dos Sonhos e a psicopatologia da vida cotidiana: onde o inconsciente aparece.</p></div></li>
+      <li><span class="lesson-code">4.3</span><div><strong>Volumes 7, 11 e 14 — Sexualidade e metapsicologia</strong><p>Os Três Ensaios sobre a Teoria da Sexualidade e os textos metapsicológicos.</p></div></li>
+      <li><span class="lesson-code">4.4</span><div><strong>Volumes 17 a 19 — A virada de 1920</strong><p>Além do Princípio do Prazer, O Eu e o Isso, a pulsão de morte e o que muda na clínica depois dela.</p></div></li>
+      <li><span class="lesson-code">4.5</span><div><strong>Volumes 20 a 23 — Angústia e civilização</strong><p>Inibições, Sintoma e Angústia; O Mal-Estar na Civilização; Moisés e o Monoteísmo.</p></div></li>
+      <li><span class="lesson-code">4.6</span><div><strong>Volume 24 e leitura crítica final</strong><p>O que fica de Freud hoje, o que se critica e o que ainda se sustenta na clínica contemporânea.</p></div></li>
+      </ol>
+    </div>
+  </article>
+</div></section>
+
+<!-- 03 LIVRO — preto -->
+<section id="livro" class="reveal sec-black"><div class="wrap">
+  <div class="sec-head rise"><span class="sec-num">03</span><div><h2>A pesquisa que virou referência</h2><p>Antes de ser tema de rede social, o poliamor foi objeto de pesquisa acadêmica dela. É essa autoridade que entra no Módulo 3.</p></div></div>
+  <div class="book-grid rise">
+    <div class="book-cover" aria-label="Capa tipográfica do livro sobre poliamor">
+      <div class="bc-top">Pesquisa · Psicanálise</div>
+      <h3>El poliamor<em>Relacionamentos de verdades o verdades de un relacionamento</em></h3>
+      <div><div class="bc-author">Diana Dahre</div><div class="bc-year">2013 · Universidad Argentina John F. Kennedy</div></div>
+    </div>
+    <div class="prose">
+      <p><strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) nasceu como projeto de pesquisa do Mestrado em Psicanálise da Universidad Argentina John F. Kennedy.</p>
+      <p>O trabalho circulou para além da banca: foi citado em tese da UNIFESP (2016) e no Wiktionary, no verbete “compersão”, o termo para a alegria sentida com a felicidade do parceiro em outra relação.</p>
+      <p class="muted">Em novembro de 2026, Diana enviou o livro em PDF (77 páginas) para leitura e estudo. Na mentoria, esse material sustenta a discussão de casos de relacionamentos, verdade, ciúme e novas configurações amorosas, com teoria e clínica juntas.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 MIDIA — papel quente -->
+<section id="midia" class="reveal sec-alt"><div class="wrap">
+  <div class="sec-head rise"><span class="sec-num">04</span><div><h2>Na TV e nos encontros</h2><p>Entre 2016 e 2018, Diana foi comentarista recorrente na televisão brasileira, levando a psicanálise para debates sobre relacionamentos, saúde e comportamento. Os vídeos dessa fase estão reunidos no canal dela no YouTube.</p>
+  <div class="hero-ctas"><a class="btn" href="https://youtube.com/@diana20573" target="_blank" rel="noopener">Canal no YouTube — Diana Dahre</a><button class="btn btn-ghost" type="button" data-open-highlights>Ver highlights</button></div></div></div>
+
+  <div class="frames rise">
+    <figure>
+      <a href="https://youtu.be/il5P4JqkMzA" target="_blank" rel="noopener"><img src="assets/frame-superpop.jpg" alt="Diana Dahre no Super Pop, da RedeTV, em 2016, falando ao microfone no debate sobre poliamor" loading="lazy" decoding="async"></a>
+      <figcaption>Super Pop — RedeTV <i>· 2016</i></figcaption>
+    </figure>
+    <figure>
+      <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><img src="assets/frame-rit.jpg" alt="Diana Dahre no Nosso Programa, da RIT TV, gesticulando durante o comentário" loading="lazy" decoding="async"></a>
+      <figcaption>Nosso Programa — RIT TV <i>· 2016–2018</i></figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener"><img src="assets/frame-atual.jpg" alt="Diana Dahre em vídeo atual, de óculos, falando direto para a câmera" loading="lazy" decoding="async"></a>
+      <figcaption>Vídeos atuais <i>· @dianadahre_</i></figcaption>
+    </figure>
+  </div>
+
+  <div class="rise">
+  <article class="media-row"><span class="tag">RedeTV<i>Super Pop · 17/02/2016</i></span><div><h3>Debate sobre poliamor</h3><p>Participação no Super Pop, da RedeTV, debatendo o poliamor em rede nacional — o tema da pesquisa dela, diante do grande público. <a href="https://youtu.be/il5P4JqkMzA" target="_blank" rel="noopener">Assistir ao vídeo</a></p></div></article>
+  <article class="media-row"><span class="tag">Record<i>Repórter em Ação · 10/04/2016</i></span><div><h3>Comentarista no Repórter em Ação</h3><p>Participação como comentarista no programa Repórter em Ação, da Record, em 10 de abril de 2016.</p></div></article>
+  <article class="media-row"><span class="tag">RIT TV<i>2016–2018</i></span><div><h3>Movimento Jovem e Nosso Programa</h3><p>Comentarista recorrente nos dois programas da RIT TV, em episódios sobre a ciência da felicidade, hipocondria, maternidade e profissão, eutanásia e a “chupeta digital”.</p></div></article>
+  <article class="media-row"><span class="tag">RedeTV<i>Sensacional · 2018</i></span><div><h3>Loucuras dos fãs e sonhos recorrentes</h3><p>Participações no Sensacional, da RedeTV, comentando as loucuras dos fãs e o significado dos sonhos recorrentes.</p></div></article>
+  <article class="media-row"><span class="tag">Rede Gospel<i>2016</i></span><div><h3>De Bem com a Vida</h3><p>Participação no programa De Bem com a Vida, da Rede Gospel, em 2016.</p></div></article>
+  <article class="media-row"><span class="tag">ESTOTV<i>Apresentadora</i></span><div><h3>E-Insights e Sem Filtro / No Filter</h3><p>Apresentadora ao lado de Rubén Torrego, em episódios sobre poliamor e suas pesquisas, o casamento de Harry e Meghan, e “O que os olhos não veem, o coração não sente”, com Kelly Savieto.</p></div></article>
+  <article class="media-row"><span class="tag">ESTOTV<i>2018</i></span><div><h3>Homenageada no 3º aniversário do canal</h3><p>Reconhecida pelo canal em seu terceiro aniversário, entre os apresentadores da casa.</p></div></article>
+  <article class="media-row"><span class="tag">São Paulo<i>Dezembro de 2016</i></span><div><h3>Encontro Internacional de Felicidade e Bem-Estar</h3><p>Painelista no painel sobre saúde e felicidade, levando a leitura psicanalítica para um público amplo.</p></div></article>
+  <article class="media-row"><span class="tag">Produto anterior<i>Hotmart</i></span><div><h3>Conexões Mentais — Hotmart</h3><p>Experiência anterior com produto digital em saúde mental, anterior a esta mentoria.</p></div></article>
+
+  <p class="media-foot">Os vídeos das participações na TV estão no canal <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> no YouTube.</p>
+  </div>
+</div></section>
+
+<!-- 05 FORMATO — vinho -->
+<section id="formato" class="reveal sec-wine"><div class="wrap">
+  <div class="sec-head rise"><span class="sec-num">05</span><div><h2>Formato da mentoria</h2><p>Quatro frentes que se combinam. A hospedagem da mentoria segue o caminho que a própria Diana indicou: a plataforma Mentorfy.</p></div></div>
+  <div class="steps rise">
+    <article class="step"><b>01</b><div><h3>Encontros de mentoria</h3><p>Encontros com Diana para trabalhar os quatro módulos, na ordem da estrutura.</p></div></article>
+    <article class="step"><b>02</b><div><h3>Estudo dirigido</h3><p>Leitura orientada dos volumes da Edição Standard Brasileira, com roteiro por módulo.</p></div></article>
+    <article class="step"><b>03</b><div><h3>Supervisão de casos</h3><p>Casos dos alunos apresentados e discutidos em grupo, com devolutiva dela.</p></div></article>
+    <article class="step"><b>04</b><div><h3>Material de apoio</h3><p>Material de apoio aos encontros e ao estudo, reunido na plataforma Mentorfy.</p></div></article>
+  </div>
+
+  <div class="forwhom rise">
+    <div>
+      <h3>Para quem é</h3>
+      <div class="prose"><p>Psicanalistas, psicólogos e terapeutas em início de clínica, ou em fase de consolidação, que querem pacientes sem depender de sorte, escuta sem improviso e teoria com lastro no texto de Freud.</p></div>
+    </div>
+    <div>
+      <h3>Para quem não é</h3>
+      <div class="prose"><p class="muted">Quem procura fórmula rápida de captação, promessa de agenda cheia em 30 dias ou resumo de Freud sem ler Freud. Esta mentoria exige leitura, caso e tempo, como a clínica exige.</p></div>
+    </div>
+  </div>
+
+  <div class="faq rise">
+    <h3>Perguntas frequentes</h3>
+    <details><summary>Preciso já ter pacientes para entrar?</summary><p>Não. O Módulo 1 existe justamente para quem está construindo a clínica. Quem já atende entra direto na consolidação: permanência, indicação e supervisão de casos.</p></details>
+    <details><summary>Preciso ter os 24 volumes da Imago?</summary><p>O Módulo 4 trabalha sobre a Edição Standard Brasileira da Editora Imago, Volumes 1 ao 24, com estudo dirigido por blocos. Você pode acompanhar o ritmo dos blocos conforme monta sua biblioteca.</p></details>
+    <details><summary>A mentoria é online?</summary><p>Diana vive na Suécia e atende brasileiros pelo mundo online. A mentoria segue a mesma lógica, com encontros e material reunidos na plataforma Mentorfy.</p></details>
+    <details><summary>Quanto custa e quando começa?</summary><p>Investimento, datas e vagas são definidos por turma e informados na conversa inicial, sem valor fechado nesta página. Agende a análise inicial de 30 minutos ou chame no Instagram @dianadahre_ para receber as condições da próxima turma.</p></details>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<div class="cta-band"><div class="wrap">
+  <hr class="cta-rule">
+  <p class="cta-label">Próximo passo</p>
+  <h2>Sua clínica pode se sustentar. Começa com uma conversa.</h2>
+  <p>Agende a análise inicial de 30 minutos com Diana ou fale com ela no Instagram. É nessa conversa que você recebe formato, investimento e as condições da próxima turma da mentoria.</p>
+  <div class="hero-ctas">
+    <a class="btn" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendar análise inicial — 30 min</a>
+    <a class="btn btn-ghost" href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener">Instagram — @dianadahre_</a>
+  </div>
+</div></div>
+</main>
+
+<div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-label="Vídeo de highlights de Diana Dahre" hidden>
+  <div class="vmodal-box">
+    <button class="vmodal-close" id="videoModalClose" type="button" aria-label="Fechar vídeo">&times;</button>
+    <video id="highlightsVideo" controls playsinline preload="none" poster="assets/diva-freud.jpg">
+      <source src="assets/highlights.mp4" type="video/mp4">
+      Seu navegador não reproduz vídeo HTML5.
+    </video>
+    <p class="vmodal-cap">Diana Dahre na TV e nos vídeos atuais: os melhores momentos, com som.</p>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <span><strong style="color:var(--ink)">Diana Dahre</strong> — Psicanalista. Terapia online no exterior, Brasil — Suécia.</span>
+  <span><a href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener">@dianadahre_</a> · <a href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendamento</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var modal = document.getElementById('videoModal');
+  var hv = document.getElementById('highlightsVideo');
+  var closeBtn = document.getElementById('videoModalClose');
+  var lastFocus = null;
+  var closeTimer = null;
+  function openHighlights(){
+    if(closeTimer){ clearTimeout(closeTimer); closeTimer = null; }
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ modal.classList.add('shown'); }); });
+    if(hv){ var p = hv.play(); if(p && p.catch) p.catch(function(){}); }
+    if(closeBtn) closeBtn.focus();
+  }
+  function closeHighlights(){
+    modal.classList.remove('shown');
+    if(hv) hv.pause();
+    closeTimer = setTimeout(function(){
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if(hv){ try{ hv.currentTime = 0; }catch(e){} }
+      if(lastFocus && lastFocus.focus) lastFocus.focus();
+      closeTimer = null;
+    }, 520);
+  }
+  document.querySelectorAll('[data-open-highlights]').forEach(function(el){
+    el.addEventListener('click', openHighlights);
+    if(el.getAttribute('role') === 'button'){
+      el.addEventListener('keydown', function(ev){
+        if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openHighlights(); }
+      });
+    }
+  });
+  if(closeBtn) closeBtn.addEventListener('click', closeHighlights);
+  if(modal) modal.addEventListener('click', function(ev){ if(ev.target === modal) closeHighlights(); });
+  document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && modal && !modal.hidden) closeHighlights(); });
+
+  /* Background video — light by design: it only loads and plays when the
+     hero is on screen, the tab is visible, motion is allowed and the
+     connection is not slow or in save-data mode. Otherwise the poster
+     frame stays, static. It never blocks scrolling. */
+  var bgVideo = document.getElementById('bgVideo');
+  var heroEl = document.querySelector('.hero');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || {};
+  var slowNet = !!conn.saveData || /slow-2g|(^|[^0-9])2g/.test(conn.effectiveType || '');
+  if(bgVideo && (reduceMotion || slowNet)){
+    var bg = document.querySelector('.hero-bg');
+    bgVideo.remove();
+    if(bg){
+      bg.style.backgroundImage = 'url(assets/poster.jpg)';
+    }
+  } else if(bgVideo && heroEl){
+    var heroVisible = false;
+    var tryPlay = function(){
+      if(heroVisible && !document.hidden){
+        var p = bgVideo.play();
+        if(p && p.catch) p.catch(function(){});
+      }
+    };
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        heroVisible = entries[0].isIntersecting;
+        if(heroVisible) tryPlay(); else bgVideo.pause();
+      }, { threshold: 0.05 }).observe(heroEl);
+    } else {
+      heroVisible = true;
+      tryPlay();
+    }
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) bgVideo.pause(); else tryPlay();
+    });
+  }
+
+  /* Blocks holding links or buttons are never faded out: a control must
+     stay visible and operable even before its block scrolls into view. */
+  var revealEls = Array.prototype.filter.call(document.querySelectorAll('.reveal, .rise'), function(el){
+    return !el.querySelector('a[href], button, input, select, textarea, summary');
+  });
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+    revealEls.forEach(function(el){ el.classList.add('will'); io.observe(el); });
+    /* Safety net: nothing stays hidden if observation stalls */
+    setTimeout(function(){ revealEls.forEach(function(el){ el.classList.add('in'); }); }, 2500);
+  }
+
+  var modules = document.querySelectorAll('[data-module]');
+  modules.forEach(function(mod){
+    var head = mod.querySelector('.module-head');
+    head.addEventListener('click', function(){
+      var open = mod.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      updateToggleLabel();
+    });
+  });
+  var btn = document.getElementById('toggleAll');
+  function allOpen(){ var o=true; modules.forEach(function(m){ if(!m.classList.contains('open')) o=false; }); return o; }
+  function updateToggleLabel(){ if(btn) btn.textContent = allOpen() ? 'Recolher todos os módulos' : 'Expandir todos os módulos'; }
+  if(btn){ btn.addEventListener('click', function(){
+    var target = !allOpen();
+    modules.forEach(function(m){ m.classList.toggle('open', target); m.querySelector('.module-head').setAttribute('aria-expanded', target ? 'true' : 'false'); });
+    updateToggleLabel();
+  }); updateToggleLabel(); }
+})();
+</script>
+</body>
+</html>
