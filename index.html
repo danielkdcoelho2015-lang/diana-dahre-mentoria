@@ -32,12 +32,14 @@ html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-optical-sizing:auto;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--ink);text-decoration-color:var(--wine);text-underline-offset:3px;transition:color .25s ease,text-decoration-color .25s ease}
 img{max-width:100%;display:block}
-h1,h2,h3,h4{font-family:var(--head);text-transform:uppercase;margin:0;font-weight:800;line-height:.98;letter-spacing:-.015em}
+h1,h2,h3,h4{font-family:var(--head);text-transform:uppercase;margin:0;font-weight:800;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
 ::selection{background:var(--wine);color:#fff}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.topbar :focus-visible,.hero :focus-visible,.cta-band :focus-visible{outline-color:#fff}
 
 /* layout — strict grid, left aligned */
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-section{padding:104px 0 112px;border-top:2px solid var(--line)}
+section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top:76px}
 
 /* sections as color chapters — flat fields from her palette, one accent each.
    Local variables are remapped per field so every component follows. */
@@ -62,19 +64,29 @@ section{padding:104px 0 112px;border-top:2px solid var(--line)}
 .rise.will{opacity:0;transform:translateY(16px);transition:opacity .85s ease,transform .85s var(--ease)}
 .rise.will.in{opacity:1;transform:none}
 
-/* topbar — part of the poster field */
-.topbar{background:var(--field);color:#fff}
-.topbar-in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:22px 0 4px}
+/* topbar — part of the poster field, stays pinned so the language
+   switcher and the booking link are always at hand */
+.topbar{background:var(--field);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.topbar-in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:16px 0 12px}
 .brand{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:0;text-transform:uppercase;color:#fff;text-decoration:none;line-height:.9}
 .brand small{display:block;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:6px}
+.topbar-right{display:flex;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .nav{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}
-.nav a{color:#fff;text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent;transition:border-color .25s ease}
+.nav a{color:#fff;text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent;transition:border-color .25s ease,color .25s ease}
 .nav a:hover{border-bottom-color:#fff}
 .nav a.cta{border-bottom:1px solid #fff}
 
+/* language switcher — three letters, filed like the archive */
+.lang-switch{display:flex;align-items:baseline;gap:2px;padding-bottom:2px}
+.lang-switch button{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.55);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 7px;border-bottom:2px solid transparent;transition:color .25s ease,border-color .25s ease}
+.lang-switch button:hover{color:#fff}
+.lang-switch button[aria-pressed="true"]{color:#fff;border-bottom-color:#fff}
+.lang-switch .sep{color:rgba(255,255,255,.35);font-family:var(--mono);font-size:11px;user-select:none}
+
 /* buttons — flat, typographic */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 20px;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--paper) !important;font-family:var(--mono);border-radius:0;transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 20px;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--paper) !important;font-family:var(--mono);border-radius:0;transition:background-color .3s ease,border-color .3s ease,color .3s ease,transform .15s ease}
 .btn:hover{background:var(--wine);border-color:var(--wine)}
+.btn:active{transform:translateY(1px)}
 .btn-ghost{background:transparent;color:var(--ink) !important;border-color:var(--ink)}
 .btn-ghost:hover{background:transparent;border-color:var(--wine);color:var(--wine) !important}
 /* buttons on the poster field */
@@ -90,10 +102,10 @@ section{padding:104px 0 112px;border-top:2px solid var(--line)}
 .hero-tint{position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--field-deep);mix-blend-mode:multiply}
 .hero-field{position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--field);opacity:.8}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
-.poster-wrap{position:relative;z-index:2;pointer-events:none;animation:heroFade 1.4s ease .2s both;padding:26px 0 72px}
+.poster-wrap{position:relative;z-index:2;pointer-events:none;animation:heroFade 1.4s ease .2s both;padding:30px 0 80px}
 .poster-wrap a,.poster-wrap button{pointer-events:auto}
 .poster-meta{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:14px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.88)}
-.poster{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;margin-top:44px;align-items:start}
+.poster{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;margin-top:48px;align-items:start}
 .poster-fig{margin:0;max-width:620px}
 .poster-fig img{width:100%;height:auto;animation:divaIn 1.6s var(--ease) .35s both}
 @keyframes divaIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -106,14 +118,15 @@ section{padding:104px 0 112px;border-top:2px solid var(--line)}
 /* stats — quiet strip under the poster */
 .stats-band{border-bottom:2px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{padding:26px 20px 30px 0;border-right:1px solid var(--line-soft)}
+.stat{padding:28px 20px 32px 0;border-right:1px solid var(--line-soft)}
 .stat:last-child{border-right:none;padding-right:0}
 .stat.rise.will{transition-delay:calc(var(--i,0)*80ms)}
-.stat b{font-family:var(--head);font-size:30px;display:block;line-height:1;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.stat b{font-family:var(--head);font-size:30px;display:block;line-height:1;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;transition:color .3s ease}
+.stat:hover b{color:var(--wine)}
 .stat span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--muted);display:block;margin-top:8px;line-height:1.5}
 
 /* section head — number + title, like a poster index */
-.sec-head{display:grid;grid-template-columns:72px 1fr;gap:20px;margin-bottom:56px;align-items:start}
+.sec-head{display:grid;grid-template-columns:72px 1fr;gap:20px;margin-bottom:60px;align-items:start}
 .sec-num{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--wine);border-top:6px solid var(--wine);padding-top:10px;line-height:1}
 .sec-head h2{font-size:clamp(34px,5vw,56px)}
 .sec-head p{color:var(--muted);font-size:17px;margin:16px 0 0;max-width:620px;line-height:1.7}
@@ -128,31 +141,33 @@ section{padding:104px 0 112px;border-top:2px solid var(--line)}
 
 /* definition list */
 .dlist{border-top:1px solid var(--line)}
-.dlist > div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
-.dlist dt{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:5px}
+.dlist > div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-soft);transition:background-color .3s ease}
 .dlist dd{margin:0;font-size:16px}
+.dlist dt{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:5px}
 
 /* themes list */
-.themes{margin-top:72px}
+.themes{margin-top:76px}
 .themes > h3{font-size:24px;margin-bottom:6px}
-.theme-row{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.theme-row{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:17px 0;border-bottom:1px solid var(--line-soft)}
 .theme-row:first-of-type{border-top:1px solid var(--line);margin-top:16px}
-.theme-row h4{font-size:16px;letter-spacing:-.01em;padding-top:2px}
+.theme-row h4{font-size:16px;letter-spacing:-.01em;padding-top:2px;transition:color .25s ease}
+.theme-row:hover h4{color:var(--wine)}
 .theme-row p{margin:0;font-size:16px;color:var(--muted)}
 
 /* modules */
-.expand-all{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;border-bottom:1px solid var(--wine);color:var(--wine);cursor:pointer;padding:6px 0;margin-top:20px;transition:color .25s ease}
-.expand-all:hover{color:var(--wine-deep)}
+.expand-all{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;border-bottom:1px solid var(--wine);color:var(--wine);cursor:pointer;padding:6px 0;margin-top:20px;transition:color .25s ease,border-color .25s ease}
+.expand-all:hover{color:var(--wine-deep);border-bottom-color:var(--wine-deep)}
 .module{border-top:1px solid var(--line)}
 .module:last-of-type{border-bottom:1px solid var(--line)}
-.module-head{width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:24px 0;display:flex;gap:20px;align-items:baseline;color:var(--ink);font-family:inherit;min-height:56px}
-.mod-num{font-family:var(--mono);font-size:34px;line-height:1;color:var(--ink);font-weight:500;flex-shrink:0;width:44px;padding-top:2px}
+.module-head{width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:26px 0;display:flex;gap:20px;align-items:baseline;color:var(--ink);font-family:inherit;min-height:56px}
+.mod-num{font-family:var(--mono);font-size:34px;line-height:1;color:var(--ink);font-weight:500;flex-shrink:0;width:44px;padding-top:2px;transition:color .25s ease}
+.module-head:hover .mod-num{color:var(--wine)}
 .module-head h3{font-size:clamp(22px,3.2vw,30px);flex:1;transition:color .25s ease}
 .module-head:hover h3{color:var(--wine)}
 .module-head h3 small{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .chevron{flex-shrink:0;font-size:22px;line-height:1;font-weight:400;transition:transform .4s ease}
 .module.open .chevron{transform:rotate(45deg)}
-.module-body{display:none;padding:4px 0 32px 64px}
+.module-body{display:none;padding:4px 0 34px 64px}
 .module.open .module-body{display:block;animation:bodyIn .45s ease both}
 @keyframes bodyIn{from{opacity:0}to{opacity:1}}
 .module-body ol{margin:0;padding:0;list-style:none}
@@ -165,7 +180,8 @@ section{padding:104px 0 112px;border-top:2px solid var(--line)}
 
 /* book */
 .book-grid{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:start}
-.book-cover{background:var(--wine);color:#fff;padding:36px 28px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.book-cover{background:var(--wine);color:#fff;padding:36px 28px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:transform .5s var(--ease)}
+.book-cover:hover{transform:translateY(-4px)}
 @media(prefers-color-scheme:dark){.book-cover{background:#3A0E18}}
 .sec-black .book-cover{background:#6E1423}
 .book-cover .bc-top{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.85}
@@ -174,18 +190,33 @@ section{padding:104px 0 112px;border-top:2px solid var(--line)}
 .book-cover .bc-author{font-family:var(--mono);font-size:14px;font-weight:600;border-top:1px solid rgba(255,255,255,.4);padding-top:16px;text-transform:uppercase;letter-spacing:.1em}
 .book-cover .bc-year{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.12em;opacity:.75;margin-top:5px;text-transform:uppercase}
 
-/* frames — real stills from her videos, poster treatment */
-.frames{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-bottom:16px}
-.frames figure{margin:0;padding:20px 20px 22px 0}
-.frames figure + figure{border-left:1px solid var(--line-soft);padding-left:20px}
-.frames a{display:block}
-.frames img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .6s ease}
-.frames a:hover img,.frames a:focus-visible img{filter:grayscale(0) contrast(1)}
-.frames figcaption{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;margin-top:12px;color:var(--muted)}
-.frames figcaption i{font-style:normal;color:var(--wine)}
+/* videos — the TV appearances, embedded. Light facade: the broadcast's own
+   thumbnail and a play button; the YouTube player loads only on click. */
+.videos-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:6px}
+.videos-head h3{font-size:24px}
+.videos-head span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:right}
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:56px}
+.vid{margin:0;padding:22px 22px 26px 0}
+.vid + .vid{border-left:1px solid var(--line-soft);padding-left:22px}
+.vid:nth-child(4){border-left:none;padding-left:0}
+.vid:nth-child(n+4){border-top:1px solid var(--line-soft)}
+.vid.rise.will{transition-delay:calc(var(--i,0)*70ms)}
+.vid-screen{position:relative;aspect-ratio:4/3;background:#000;overflow:hidden}
+.vid-facade{position:absolute;inset:0;width:100%;height:100%;border:none;padding:0;background:#000;cursor:pointer;display:block}
+.vid-facade img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .6s ease,transform .8s var(--ease)}
+.vid-facade:hover img,.vid-facade:focus-visible img{filter:grayscale(0) contrast(1);transform:scale(1.03)}
+.vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;background:var(--wine);display:grid;place-items:center;transition:background-color .3s ease,transform .3s var(--ease);pointer-events:none;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.vid-facade:hover .vid-play,.vid-facade:focus-visible .vid-play{background:var(--wine-deep);transform:translate(-50%,-50%) scale(1.08)}
+.vid-play svg{margin-left:3px}
+.vid-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vid figcaption{margin-top:14px}
+.vid figcaption strong{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:-.01em;display:block;line-height:1.15}
+.vid figcaption .vid-topic{display:block;font-size:15.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.vid figcaption .vid-meta{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;margin-top:8px;color:var(--muted)}
+.vid figcaption .vid-meta i{font-style:normal;color:var(--wine)}
 
 /* media — table rows */
-.media-row{display:grid;grid-template-columns:210px 1fr;gap:28px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+.media-row{display:grid;grid-template-columns:210px 1fr;gap:28px;padding:21px 0;border-bottom:1px solid var(--line-soft);transition:background-color .3s ease}
 .media-row:first-of-type{border-top:1px solid var(--line)}
 .media-row .tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;line-height:1.6;padding-top:3px}
 .media-row .tag i{display:block;font-style:normal;color:var(--wine)}
@@ -196,25 +227,26 @@ section{padding:104px 0 112px;border-top:2px solid var(--line)}
 
 /* formato */
 .steps{border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
-.step b{font-family:var(--mono);font-size:22px;font-weight:500;padding-top:2px}
+.step{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:21px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.step b{font-family:var(--mono);font-size:22px;font-weight:500;padding-top:2px;transition:color .25s ease}
+.step:hover b{color:var(--wine)}
 .step h3{font-size:18px;margin-bottom:4px}
 .step p{margin:0;font-size:16px;color:var(--muted)}
-.forwhom{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:72px}
+.forwhom{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:76px}
 .forwhom h3{font-size:24px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 
 /* FAQ */
-.faq{margin-top:72px}
+.faq{margin-top:76px}
 .faq > h3{font-size:24px;margin-bottom:10px}
 .faq details{border-bottom:1px solid var(--line-soft)}
 .faq details:first-of-type{border-top:1px solid var(--line)}
-.faq summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:17px;min-height:52px;display:flex;align-items:center;list-style:none;transition:color .25s ease}
+.faq summary{cursor:pointer;padding:19px 0;font-weight:600;font-size:17px;min-height:52px;display:flex;align-items:center;list-style:none;transition:color .25s ease}
 .faq summary:hover{color:var(--wine)}
 .faq summary::-webkit-details-marker{display:none}
 .faq details p{margin:0;padding:0 0 20px;color:var(--muted);font-size:16px;max-width:640px}
 
 /* CTA — black block, wine used once as the rule */
-.cta-band{background:var(--ink);color:var(--paper);padding:88px 0}
+.cta-band{background:var(--ink);color:var(--paper);padding:96px 0}
 .cta-band .cta-rule{width:56px;height:6px;background:var(--wine);border:none;margin:0 0 24px}
 @media(prefers-color-scheme:dark){.cta-band{background:#000}}
 .cta-band h2{color:var(--paper);font-size:clamp(32px,5vw,54px);max-width:640px}
@@ -237,7 +269,7 @@ section{padding:104px 0 112px;border-top:2px solid var(--line)}
 .vmodal-close:hover{background:var(--wine-deep)}
 @media(max-width:560px){.vmodal{padding:12px}.vmodal-close{top:-12px;right:-4px}}
 
-footer{padding:36px 0 48px;border-top:2px solid var(--line)}
+footer{padding:40px 0 52px;border-top:2px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
 footer a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--wine);transition:color .25s ease}
 footer a:hover{color:var(--wine)}
@@ -256,47 +288,61 @@ footer a:hover{color:var(--wine)}
   .poster-side{order:-1;justify-content:flex-start;margin-bottom:32px}
   .poster-title{writing-mode:horizontal-tb;font-size:clamp(54px,15vw,84px);line-height:.96;white-space:normal}
   .poster-fig{max-width:none}
-  .frames{grid-template-columns:1fr}
-  .frames figure{padding:18px 0 20px}
-  .frames figure + figure{border-left:none;border-top:1px solid var(--line-soft);padding-left:0}
+  .videos{grid-template-columns:1fr 1fr}
+  .vid{padding:20px 18px 22px 0}
+  .vid + .vid{border-left:none;padding-left:0}
+  .vid:nth-child(even){border-left:1px solid var(--line-soft);padding-left:18px}
+  .vid:nth-child(n+3){border-top:1px solid var(--line-soft)}
 }
 @media(max-width:560px){
   .wrap{padding:0 20px}
-  .topbar-in{flex-wrap:wrap;row-gap:8px;padding-bottom:0}
-  .nav{width:100%}
-  section{padding:64px 0 72px}
-  .poster-wrap{padding:20px 0 56px}
+  .topbar-in{flex-wrap:wrap;row-gap:10px;padding-bottom:10px}
+  .topbar-right{width:100%;justify-content:space-between;align-items:center}
+  .nav{flex:none}
+  section{padding:68px 0 76px}
+  .poster-wrap{padding:22px 0 60px}
   .poster-meta{flex-wrap:wrap;row-gap:4px}
   .poster-ctas .btn{flex:1 1 100%}
   .dlist > div{grid-template-columns:1fr;gap:3px}
   .theme-row{grid-template-columns:1fr;gap:4px}
   .step{grid-template-columns:48px 1fr}
   .module-body li{grid-template-columns:38px 1fr}
-  .cta-band{padding:64px 0}
+  .cta-band{padding:68px 0}
   .cta-band .btn{flex:1 1 100%}
+  .videos{grid-template-columns:1fr}
+  .vid{padding:20px 0 24px}
+  .vid:nth-child(even){border-left:none;padding-left:0}
+  .vid:nth-child(n+2){border-top:1px solid var(--line-soft)}
+  .videos-head{flex-direction:column;gap:4px}
+  .videos-head span{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal,.reveal.will,.rise,.rise.will{opacity:1;transform:none;transition:none}
   .hero-bg,.poster-wrap,.poster-fig img,.module.open .module-body{animation:none}
-  .vmodal,.vmodal-box,.chevron,.frames img{transition:none}
+  .vmodal,.vmodal-box,.chevron,.vid-facade img,.vid-play,.book-cover{transition:none}
 }
 </style>
 </head>
 <body>
 
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="brand" href="#topo">Diana Dahre<small>Psicanalista · Mentoria</small></a>
-  <nav class="nav" aria-label="Navegação">
-    <a href="#sobre">Sobre</a><a href="#mentoria">Mentoria</a><a href="#livro">O livro</a><a href="#midia">Na mídia</a><a href="#formato">Formato</a>
-    <a class="cta" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendar conversa</a>
-  </nav>
+  <a class="brand" href="#topo">Diana Dahre<small data-i18n="brand.sub">Psicanalista · Mentoria</small></a>
+  <div class="topbar-right">
+    <nav class="nav" data-i18n-aria="nav.aria" aria-label="Navegação">
+      <a href="#sobre" data-i18n="nav.sobre">Sobre</a><a href="#mentoria" data-i18n="nav.mentoria">Mentoria</a><a href="#livro" data-i18n="nav.livro">O livro</a><a href="#midia" data-i18n="nav.midia">Na mídia</a><a href="#formato" data-i18n="nav.formato">Formato</a>
+      <a class="cta" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener" data-i18n="nav.cta">Agendar conversa</a>
+    </nav>
+    <div class="lang-switch" role="group" data-i18n-aria="lang.aria" aria-label="Selecionar idioma">
+      <button type="button" data-lang-btn="pt" aria-pressed="true">PT</button><span class="sep" aria-hidden="true">/</span><button type="button" data-lang-btn="en" aria-pressed="false">EN</button><span class="sep" aria-hidden="true">/</span><button type="button" data-lang-btn="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
 </div></header>
 
 <main id="topo">
 <!-- HERO — PÔSTER -->
 <div class="hero">
-  <div class="hero-bg" data-open-highlights role="button" tabindex="0" aria-label="Assistir ao vídeo de highlights de Diana Dahre, com som" title="Clique para ver os highlights com som">
+  <div class="hero-bg" data-open-highlights role="button" tabindex="0" data-i18n-aria="hero.bgAria" data-i18n-title="hero.bgTitle" aria-label="Assistir ao vídeo de highlights de Diana Dahre, com som" title="Clique para ver os highlights com som">
     <video id="bgVideo" muted loop playsinline preload="none" poster="assets/poster.jpg" aria-hidden="true" tabindex="-1">
       <source src="assets/fundo-mobile.webm" type="video/webm" media="(max-width: 700px)">
       <source src="assets/fundo-mobile.mp4" type="video/mp4" media="(max-width: 700px)">
@@ -307,16 +353,16 @@ footer a:hover{color:var(--wine)}
   <div class="hero-tint" aria-hidden="true"></div>
   <div class="hero-field" aria-hidden="true"></div>
   <div class="wrap poster-wrap">
-    <div class="poster-meta"><span>Mentoria — Psicanalistas, psicólogos, terapeutas</span><span>Ed. 01</span></div>
+    <div class="poster-meta"><span data-i18n="hero.meta">Mentoria — Psicanalistas, psicólogos, terapeutas</span><span>Ed. 01</span></div>
     <div class="poster">
       <div class="poster-main">
         <figure class="poster-fig">
-          <img class="diva-cut" src="assets/diva-recorte.webp" srcset="assets/diva-recorte-m.webp 720w, assets/diva-recorte.webp 1180w" sizes="(max-width: 900px) 100vw, 620px" width="1180" height="1263" alt="O divã de Freud isolado sobre o fundo vinho: coberto de tapetes persas, com almofadas de veludo e o tapete pendurado atrás dele, sem parede nem piso" fetchpriority="high" decoding="async">
+          <img class="diva-cut" src="assets/diva-recorte.webp" srcset="assets/diva-recorte-m.webp 720w, assets/diva-recorte.webp 1180w" sizes="(max-width: 900px) 100vw, 620px" width="1180" height="1263" data-i18n-alt="hero.divaAlt" alt="O divã de Freud isolado sobre o fundo vinho: coberto de tapetes persas, com almofadas de veludo e o tapete pendurado atrás dele, sem parede nem piso" fetchpriority="high" decoding="async">
         </figure>
-        <p class="poster-line">A clínica que se sustenta: <strong>pacientes, escuta, caso e Freud lido criticamente.</strong></p>
+        <p class="poster-line" data-i18n-html="hero.line">A clínica que se sustenta: <strong>pacientes, escuta, caso e Freud lido criticamente.</strong></p>
         <div class="poster-ctas">
-          <a class="btn btn-light" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendar análise inicial — 30 min</a>
-          <button class="btn btn-outline-w" type="button" data-open-highlights><svg width="10" height="12" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg>Ver highlights</button>
+          <a class="btn btn-light" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener" data-i18n="cta.book30">Agendar análise inicial — 30 min</a>
+          <button class="btn btn-outline-w" type="button" data-open-highlights><svg width="10" height="12" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg><span data-i18n="cta.highlights">Ver highlights</span></button>
         </div>
       </div>
       <div class="poster-side"><h1 class="poster-title">Diana Dahre</h1></div>
@@ -327,98 +373,98 @@ footer a:hover{color:var(--wine)}
 <!-- NÚMEROS -->
 <div class="stats-band"><div class="wrap">
   <div class="stats" role="list">
-    <div class="stat rise" role="listitem" style="--i:0"><b>+23 anos</b><span>de clínica psicanalítica</span></div>
-    <div class="stat rise" role="listitem" style="--i:1"><b>Brasil — Suécia</b><span>atendimento online, pelo mundo</span></div>
-    <div class="stat rise" role="listitem" style="--i:2"><b>4.033</b><span>seguidores no Instagram</span></div>
-    <div class="stat rise" role="listitem" style="--i:3"><b>904</b><span>publicações em @dianadahre_</span></div>
+    <div class="stat rise" role="listitem" style="--i:0"><b data-i18n="stat1.n">+23 anos</b><span data-i18n="stat1.l">de clínica psicanalítica</span></div>
+    <div class="stat rise" role="listitem" style="--i:1"><b data-i18n="stat2.n">Brasil — Suécia</b><span data-i18n="stat2.l">atendimento online, pelo mundo</span></div>
+    <div class="stat rise" role="listitem" style="--i:2"><b data-i18n="stat3.n">4.033</b><span data-i18n="stat3.l">seguidores no Instagram</span></div>
+    <div class="stat rise" role="listitem" style="--i:3"><b>904</b><span data-i18n="stat4.l">publicações em @dianadahre_</span></div>
   </div>
 </div></div>
 
 <!-- 01 SOBRE — papel -->
 <section id="sobre" class="reveal"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-num">01</span><div><h2>Quem é Diana Dahre</h2></div></div>
+  <div class="sec-head rise"><span class="sec-num">01</span><div><h2 data-i18n="sobre.h2">Quem é Diana Dahre</h2></div></div>
   <div class="two-col rise">
     <div class="prose">
-      <p>Mary Laura Diana Dahre é psicanalista. Mora na Suécia e, de lá, cuida de brasileiros espalhados pelo mundo: gente que migrou, recomeçou, e carrega a distância dentro da própria história.</p>
-      <p>São mais de 23 anos escutando ansiedade, depressão e relacionamentos. No Instagram, fala direto para a câmera, sem julgamento e sem fórmula pronta: sobre o brasileiro no exterior, o esgotamento de quem não consegue parar, a pessoa boa que ultrapassa o próprio limite, o medo de amar depois de uma separação e o corpo que não lê datas no calendário quando precisa descansar.</p>
-      <p class="muted">Essa mesma clínica, construída paciente a paciente, é a matéria desta mentoria. Não um método importado: o que funcionou, o que falhou e o que sustenta uma prática ao longo de duas décadas.</p>
+      <p data-i18n="sobre.p1">Mary Laura Diana Dahre é psicanalista. Mora na Suécia e, de lá, cuida de brasileiros espalhados pelo mundo: gente que migrou, recomeçou, e carrega a distância dentro da própria história.</p>
+      <p data-i18n="sobre.p2">São mais de 23 anos escutando ansiedade, depressão e relacionamentos. No Instagram, fala direto para a câmera, sem julgamento e sem fórmula pronta: sobre o brasileiro no exterior, o esgotamento de quem não consegue parar, a pessoa boa que ultrapassa o próprio limite, o medo de amar depois de uma separação e o corpo que não lê datas no calendário quando precisa descansar.</p>
+      <p class="muted" data-i18n="sobre.p3">Essa mesma clínica, construída paciente a paciente, é a matéria desta mentoria. Não um método importado: o que funcionou, o que falhou e o que sustenta uma prática ao longo de duas décadas.</p>
       <div class="hero-ctas">
         <a class="btn btn-ghost" href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener">Instagram — @dianadahre_</a>
-        <a class="btn btn-ghost" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendar análise inicial</a>
+        <a class="btn btn-ghost" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener" data-i18n="cta.book">Agendar análise inicial</a>
       </div>
     </div>
     <dl class="dlist" style="margin-top:0">
-      <div><dt>Formação</dt><dd>Psicanalista; Mestrado em Psicanálise, Universidad Argentina John F. Kennedy</dd></div>
-      <div><dt>Clínica</dt><dd>+23 anos cuidando de brasileiros pelo mundo</dd></div>
-      <div><dt>Base</dt><dd>Suécia, atendimento online no exterior</dd></div>
-      <div><dt>Temas</dt><dd>Ansiedade, depressão e relacionamentos</dd></div>
-      <div><dt>Pesquisa</dt><dd>Autora de estudo sobre poliamor (2013), citado em tese da UNIFESP (2016)</dd></div>
-      <div><dt>TV</dt><dd>Apresentadora na ESTOTV, ao lado de Rubén Torrego; comentarista recorrente de TV entre 2016 e 2018 (RedeTV, Record, RIT TV, Rede Gospel)</dd></div>
+      <div><dt data-i18n="dl.formacao.k">Formação</dt><dd data-i18n="dl.formacao.v">Psicanalista; Mestrado em Psicanálise, Universidad Argentina John F. Kennedy</dd></div>
+      <div><dt data-i18n="dl.clinica.k">Clínica</dt><dd data-i18n="dl.clinica.v">+23 anos cuidando de brasileiros pelo mundo</dd></div>
+      <div><dt data-i18n="dl.base.k">Base</dt><dd data-i18n="dl.base.v">Suécia, atendimento online no exterior</dd></div>
+      <div><dt data-i18n="dl.temas.k">Temas</dt><dd data-i18n="dl.temas.v">Ansiedade, depressão e relacionamentos</dd></div>
+      <div><dt data-i18n="dl.pesquisa.k">Pesquisa</dt><dd data-i18n="dl.pesquisa.v">Autora de estudo sobre poliamor (2013), citado em tese da UNIFESP (2016)</dd></div>
+      <div><dt>TV</dt><dd data-i18n="dl.tv.v">Apresentadora na ESTOTV, ao lado de Rubén Torrego; comentarista recorrente de TV entre 2016 e 2018 (RedeTV, Record, RIT TV, Rede Gospel)</dd></div>
     </dl>
   </div>
 
   <div class="themes rise">
-    <h3>Os temas que ela escuta todos os dias</h3>
-    <div class="theme-row"><h4>Brasileiros no exterior</h4><p>Imigração, recomeço em outra língua e a solidão de quem constrói a vida longe de casa.</p></div>
-    <div class="theme-row"><h4>Burnout e fadiga social</h4><p>Esgotamento, cansaço que o descanso não resolve e a dificuldade de parar.</p></div>
-    <div class="theme-row"><h4>Limites</h4><p>A pessoa boa que diz sim para tudo e ultrapassa o próprio limite até adoecer.</p></div>
-    <div class="theme-row"><h4>Relacionamentos</h4><p>Vínculos, separações e novas formas de amar, incluindo a não-monogamia.</p></div>
-    <div class="theme-row"><h4>Medo de amar</h4><p>O medo de perder a paz conquistada depois de uma separação e de abrir espaço para alguém.</p></div>
-    <div class="theme-row"><h4>Descanso e corpo</h4><p>O corpo que não lê datas: por que parar também é trabalho psíquico.</p></div>
+    <h3 data-i18n="themes.h3">Os temas que ela escuta todos os dias</h3>
+    <div class="theme-row"><h4 data-i18n="theme1.h">Brasileiros no exterior</h4><p data-i18n="theme1.p">Imigração, recomeço em outra língua e a solidão de quem constrói a vida longe de casa.</p></div>
+    <div class="theme-row"><h4 data-i18n="theme2.h">Burnout e fadiga social</h4><p data-i18n="theme2.p">Esgotamento, cansaço que o descanso não resolve e a dificuldade de parar.</p></div>
+    <div class="theme-row"><h4 data-i18n="theme3.h">Limites</h4><p data-i18n="theme3.p">A pessoa boa que diz sim para tudo e ultrapassa o próprio limite até adoecer.</p></div>
+    <div class="theme-row"><h4 data-i18n="theme4.h">Relacionamentos</h4><p data-i18n="theme4.p">Vínculos, separações e novas formas de amar, incluindo a não-monogamia.</p></div>
+    <div class="theme-row"><h4 data-i18n="theme5.h">Medo de amar</h4><p data-i18n="theme5.p">O medo de perder a paz conquistada depois de uma separação e de abrir espaço para alguém.</p></div>
+    <div class="theme-row"><h4 data-i18n="theme6.h">Descanso e corpo</h4><p data-i18n="theme6.p">O corpo que não lê datas: por que parar também é trabalho psíquico.</p></div>
   </div>
 </div></section>
 
 <!-- 02 MENTORIA — laranja queimado -->
 <section id="mentoria" class="reveal sec-orange"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-num">02</span><div><h2>Estrutura da mentoria</h2>
-    <p>Quatro módulos, na ordem em que uma clínica se constrói. Primeiro ela precisa existir no mundo. Depois, sustentar a escuta. Depois, ler casos. E, por baixo de tudo, Freud lido na fonte, com crítica.</p>
+  <div class="sec-head rise"><span class="sec-num">02</span><div><h2 data-i18n="ment.h2">Estrutura da mentoria</h2>
+    <p data-i18n="ment.intro">Quatro módulos, na ordem em que uma clínica se constrói. Primeiro ela precisa existir no mundo. Depois, sustentar a escuta. Depois, ler casos. E, por baixo de tudo, Freud lido na fonte, com crítica.</p>
     <button class="expand-all" id="toggleAll" type="button">Expandir todos os módulos</button></div>
   </div>
 
   <article class="module rise open" data-module>
-    <button class="module-head" type="button" aria-expanded="true"><span class="mod-num">1</span><h3>Como conseguir pacientes<small>A clínica existe no mundo</small></h3><span class="chevron">+</span></button>
+    <button class="module-head" type="button" aria-expanded="true"><span class="mod-num">1</span><h3><span data-i18n="m1.t">Como conseguir pacientes</span><small data-i18n="m1.s">A clínica existe no mundo</small></h3><span class="chevron">+</span></button>
     <div class="module-body"><ol>
-      <li><span class="lesson-code">1.1</span><div><strong>Posicionamento: quem você escuta, para quem você fala</strong><p>A partir da experiência dela: mais de 23 anos, brasileiros pelo mundo, um nicho claro que nasceu da clínica real, não de um plano de marketing.</p></div></li>
-      <li><span class="lesson-code">1.2</span><div><strong>Presença pública sem virar coach</strong><p>Conteúdo que nasce da clínica — limites, burnout, relacionamentos, imigração — do jeito que ela faz no @dianadahre_: direto, acolhedor, sem promessa milagrosa.</p></div></li>
-      <li><span class="lesson-code">1.3</span><div><strong>A análise inicial de 30 minutos</strong><p>Como oferecer, conduzir e converter a primeira conversa em processo, sem vender terapia como produto.</p></div></li>
-      <li><span class="lesson-code">1.4</span><div><strong>Indicação e permanência</strong><p>Por que um paciente fica, por que indica outro, e a ética do boca a boca que sustenta uma agenda por anos.</p></div></li>
-      <li><span class="lesson-code">1.5</span><div><strong>Plataforma e rotina comercial simples</strong><p>Mentorfy, agenda e Instagram organizados numa rotina leve, que não rouba o tempo da clínica.</p></div></li>
+      <li><span class="lesson-code">1.1</span><div><strong data-i18n="m1l1.t">Posicionamento: quem você escuta, para quem você fala</strong><p data-i18n="m1l1.p">A partir da experiência dela: mais de 23 anos, brasileiros pelo mundo, um nicho claro que nasceu da clínica real, não de um plano de marketing.</p></div></li>
+      <li><span class="lesson-code">1.2</span><div><strong data-i18n="m1l2.t">Presença pública sem virar coach</strong><p data-i18n="m1l2.p">Conteúdo que nasce da clínica — limites, burnout, relacionamentos, imigração — do jeito que ela faz no @dianadahre_: direto, acolhedor, sem promessa milagrosa.</p></div></li>
+      <li><span class="lesson-code">1.3</span><div><strong data-i18n="m1l3.t">A análise inicial de 30 minutos</strong><p data-i18n="m1l3.p">Como oferecer, conduzir e converter a primeira conversa em processo, sem vender terapia como produto.</p></div></li>
+      <li><span class="lesson-code">1.4</span><div><strong data-i18n="m1l4.t">Indicação e permanência</strong><p data-i18n="m1l4.p">Por que um paciente fica, por que indica outro, e a ética do boca a boca que sustenta uma agenda por anos.</p></div></li>
+      <li><span class="lesson-code">1.5</span><div><strong data-i18n="m1l5.t">Plataforma e rotina comercial simples</strong><p data-i18n="m1l5.p">Mentorfy, agenda e Instagram organizados numa rotina leve, que não rouba o tempo da clínica.</p></div></li>
     </ol></div>
   </article>
 
   <article class="module rise" data-module>
-    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">2</span><h3>Como atender<small>O setting e a escuta</small></h3><span class="chevron">+</span></button>
+    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">2</span><h3><span data-i18n="m2.t">Como atender</span><small data-i18n="m2.s">O setting e a escuta</small></h3><span class="chevron">+</span></button>
     <div class="module-body"><ol>
-      <li><span class="lesson-code">2.1</span><div><strong>Primeira sessão</strong><p>Contrato, enquadre, honorários, faltas, e as diferenças entre online e presencial, ditas com clareza desde o início.</p></div></li>
-      <li><span class="lesson-code">2.2</span><div><strong>Escuta psicanalítica</strong><p>Associação livre e atenção flutuante na prática. E o que não fazer: aconselhar, julgar, fechar o sentido cedo demais.</p></div></li>
-      <li><span class="lesson-code">2.3</span><div><strong>Transferência e contratransferência</strong><p>Como elas aparecem no atendimento real e o que fazer com o que o paciente desperta em você.</p></div></li>
-      <li><span class="lesson-code">2.4</span><div><strong>Tempo, silêncio e fim da sessão</strong><p>Manejo do tempo, do silêncio, da interrupção e do encerramento, sem rigidez e sem improviso.</p></div></li>
-      <li><span class="lesson-code">2.5</span><div><strong>Atendimento online e no exterior</strong><p>Fuso, língua, cultura e a solidão do imigrante. A especialidade dela, vivida de dentro, da Suécia para o mundo.</p></div></li>
+      <li><span class="lesson-code">2.1</span><div><strong data-i18n="m2l1.t">Primeira sessão</strong><p data-i18n="m2l1.p">Contrato, enquadre, honorários, faltas, e as diferenças entre online e presencial, ditas com clareza desde o início.</p></div></li>
+      <li><span class="lesson-code">2.2</span><div><strong data-i18n="m2l2.t">Escuta psicanalítica</strong><p data-i18n="m2l2.p">Associação livre e atenção flutuante na prática. E o que não fazer: aconselhar, julgar, fechar o sentido cedo demais.</p></div></li>
+      <li><span class="lesson-code">2.3</span><div><strong data-i18n="m2l3.t">Transferência e contratransferência</strong><p data-i18n="m2l3.p">Como elas aparecem no atendimento real e o que fazer com o que o paciente desperta em você.</p></div></li>
+      <li><span class="lesson-code">2.4</span><div><strong data-i18n="m2l4.t">Tempo, silêncio e fim da sessão</strong><p data-i18n="m2l4.p">Manejo do tempo, do silêncio, da interrupção e do encerramento, sem rigidez e sem improviso.</p></div></li>
+      <li><span class="lesson-code">2.5</span><div><strong data-i18n="m2l5.t">Atendimento online e no exterior</strong><p data-i18n="m2l5.p">Fuso, língua, cultura e a solidão do imigrante. A especialidade dela, vivida de dentro, da Suécia para o mundo.</p></div></li>
     </ol></div>
   </article>
 
   <article class="module rise" data-module>
-    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">3</span><h3>Como abordar casos clínicos<small>Do relato ao caso</small></h3><span class="chevron">+</span></button>
+    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">3</span><h3><span data-i18n="m3.t">Como abordar casos clínicos</span><small data-i18n="m3.s">Do relato ao caso</small></h3><span class="chevron">+</span></button>
     <div class="module-body"><ol>
-      <li><span class="lesson-code">3.1</span><div><strong>Como ouvir um caso</strong><p>Demanda, sintoma, repetição: escutar o que retorna, não só o que é contado.</p></div></li>
-      <li><span class="lesson-code">3.2</span><div><strong>Construção do caso</strong><p>Da narrativa à hipótese: direção do tratamento e o ponto de impasse onde o trabalho trava.</p></div></li>
-      <li><span class="lesson-code">3.3</span><div><strong>Relacionamentos e não-monogamia</strong><p>Casos de poliamor e novas configurações amorosas, a partir do livro e da pesquisa dela sobre o tema (2013).</p></div></li>
-      <li><span class="lesson-code">3.4</span><div><strong>Ansiedade, depressão, burnout e limites</strong><p>Os temas centrais da clínica dela, trabalhados como caso, não como diagnóstico de manual.</p></div></li>
-      <li><span class="lesson-code">3.5</span><div><strong>Supervisão de casos dos alunos</strong><p>Apresentação, discussão coletiva e devolutiva dela, sem expor a identidade de nenhum paciente.</p></div></li>
+      <li><span class="lesson-code">3.1</span><div><strong data-i18n="m3l1.t">Como ouvir um caso</strong><p data-i18n="m3l1.p">Demanda, sintoma, repetição: escutar o que retorna, não só o que é contado.</p></div></li>
+      <li><span class="lesson-code">3.2</span><div><strong data-i18n="m3l2.t">Construção do caso</strong><p data-i18n="m3l2.p">Da narrativa à hipótese: direção do tratamento e o ponto de impasse onde o trabalho trava.</p></div></li>
+      <li><span class="lesson-code">3.3</span><div><strong data-i18n="m3l3.t">Relacionamentos e não-monogamia</strong><p data-i18n="m3l3.p">Casos de poliamor e novas configurações amorosas, a partir do livro e da pesquisa dela sobre o tema (2013).</p></div></li>
+      <li><span class="lesson-code">3.4</span><div><strong data-i18n="m3l4.t">Ansiedade, depressão, burnout e limites</strong><p data-i18n="m3l4.p">Os temas centrais da clínica dela, trabalhados como caso, não como diagnóstico de manual.</p></div></li>
+      <li><span class="lesson-code">3.5</span><div><strong data-i18n="m3l5.t">Supervisão de casos dos alunos</strong><p data-i18n="m3l5.p">Apresentação, discussão coletiva e devolutiva dela, sem expor a identidade de nenhum paciente.</p></div></li>
     </ol></div>
   </article>
 
   <article class="module rise" data-module>
-    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">4</span><h3>Teoria Freudiana Crítica<small>Freud lido na Edição Standard Brasileira — Imago, Vol. 1 ao 24</small></h3><span class="chevron">+</span></button>
+    <button class="module-head" type="button" aria-expanded="false"><span class="mod-num">4</span><h3><span data-i18n="m4.t">Teoria Freudiana Crítica</span><small data-i18n="m4.s">Freud lido na Edição Standard Brasileira — Imago, Vol. 1 ao 24</small></h3><span class="chevron">+</span></button>
     <div class="module-body">
-      <p class="intro">Base única do módulo: as <strong style="color:var(--ink)">Obras Completas de Freud, Edição Standard Brasileira, Editora Imago, Volumes 1 ao 24</strong>. Leitura crítica, no texto. Não é resumo de apostila.</p>
+      <p class="intro" data-i18n-html="m4.intro">Base única do módulo: as <strong style="color:var(--ink)">Obras Completas de Freud, Edição Standard Brasileira, Editora Imago, Volumes 1 ao 24</strong>. Leitura crítica, no texto. Não é resumo de apostila.</p>
       <ol>
-      <li><span class="lesson-code">4.1</span><div><strong>Volumes 1 a 3 — Origens</strong><p>Os Estudos sobre a Histeria e o nascimento da interpretação como método.</p></div></li>
-      <li><span class="lesson-code">4.2</span><div><strong>Volumes 4 e 5 — O sonho e o cotidiano</strong><p>A Interpretação dos Sonhos e a psicopatologia da vida cotidiana: onde o inconsciente aparece.</p></div></li>
-      <li><span class="lesson-code">4.3</span><div><strong>Volumes 7, 11 e 14 — Sexualidade e metapsicologia</strong><p>Os Três Ensaios sobre a Teoria da Sexualidade e os textos metapsicológicos.</p></div></li>
-      <li><span class="lesson-code">4.4</span><div><strong>Volumes 17 a 19 — A virada de 1920</strong><p>Além do Princípio do Prazer, O Eu e o Isso, a pulsão de morte e o que muda na clínica depois dela.</p></div></li>
-      <li><span class="lesson-code">4.5</span><div><strong>Volumes 20 a 23 — Angústia e civilização</strong><p>Inibições, Sintoma e Angústia; O Mal-Estar na Civilização; Moisés e o Monoteísmo.</p></div></li>
-      <li><span class="lesson-code">4.6</span><div><strong>Volume 24 e leitura crítica final</strong><p>O que fica de Freud hoje, o que se critica e o que ainda se sustenta na clínica contemporânea.</p></div></li>
+      <li><span class="lesson-code">4.1</span><div><strong data-i18n="m4l1.t">Volumes 1 a 3 — Origens</strong><p data-i18n="m4l1.p">Os Estudos sobre a Histeria e o nascimento da interpretação como método.</p></div></li>
+      <li><span class="lesson-code">4.2</span><div><strong data-i18n="m4l2.t">Volumes 4 e 5 — O sonho e o cotidiano</strong><p data-i18n="m4l2.p">A Interpretação dos Sonhos e a psicopatologia da vida cotidiana: onde o inconsciente aparece.</p></div></li>
+      <li><span class="lesson-code">4.3</span><div><strong data-i18n="m4l3.t">Volumes 7, 11 e 14 — Sexualidade e metapsicologia</strong><p data-i18n="m4l3.p">Os Três Ensaios sobre a Teoria da Sexualidade e os textos metapsicológicos.</p></div></li>
+      <li><span class="lesson-code">4.4</span><div><strong data-i18n="m4l4.t">Volumes 17 a 19 — A virada de 1920</strong><p data-i18n="m4l4.p">Além do Princípio do Prazer, O Eu e o Isso, a pulsão de morte e o que muda na clínica depois dela.</p></div></li>
+      <li><span class="lesson-code">4.5</span><div><strong data-i18n="m4l5.t">Volumes 20 a 23 — Angústia e civilização</strong><p data-i18n="m4l5.p">Inibições, Sintoma e Angústia; O Mal-Estar na Civilização; Moisés e o Monoteísmo.</p></div></li>
+      <li><span class="lesson-code">4.6</span><div><strong data-i18n="m4l6.t">Volume 24 e leitura crítica final</strong><p data-i18n="m4l6.p">O que fica de Freud hoje, o que se critica e o que ainda se sustenta na clínica contemporânea.</p></div></li>
       </ol>
     </div>
   </article>
@@ -426,113 +472,156 @@ footer a:hover{color:var(--wine)}
 
 <!-- 03 LIVRO — preto -->
 <section id="livro" class="reveal sec-black"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-num">03</span><div><h2>A pesquisa que virou referência</h2><p>Antes de ser tema de rede social, o poliamor foi objeto de pesquisa acadêmica dela. É essa autoridade que entra no Módulo 3.</p></div></div>
+  <div class="sec-head rise"><span class="sec-num">03</span><div><h2 data-i18n="livro.h2">A pesquisa que virou referência</h2><p data-i18n="livro.intro">Antes de ser tema de rede social, o poliamor foi objeto de pesquisa acadêmica dela. É essa autoridade que entra no Módulo 3.</p></div></div>
   <div class="book-grid rise">
-    <div class="book-cover" aria-label="Capa tipográfica do livro sobre poliamor">
-      <div class="bc-top">Pesquisa · Psicanálise</div>
+    <div class="book-cover" data-i18n-aria="livro.coverAria" aria-label="Capa tipográfica do livro sobre poliamor">
+      <div class="bc-top" data-i18n="livro.bcTop">Pesquisa · Psicanálise</div>
       <h3>El poliamor<em>Relacionamentos de verdades o verdades de un relacionamento</em></h3>
       <div><div class="bc-author">Diana Dahre</div><div class="bc-year">2013 · Universidad Argentina John F. Kennedy</div></div>
     </div>
     <div class="prose">
-      <p><strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) nasceu como projeto de pesquisa do Mestrado em Psicanálise da Universidad Argentina John F. Kennedy.</p>
-      <p>O trabalho circulou para além da banca: foi citado em tese da UNIFESP (2016) e no Wiktionary, no verbete “compersão”, o termo para a alegria sentida com a felicidade do parceiro em outra relação.</p>
-      <p class="muted">Em novembro de 2026, Diana enviou o livro em PDF (77 páginas) para leitura e estudo. Na mentoria, esse material sustenta a discussão de casos de relacionamentos, verdade, ciúme e novas configurações amorosas, com teoria e clínica juntas.</p>
+      <p data-i18n-html="livro.p1"><strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) nasceu como projeto de pesquisa do Mestrado em Psicanálise da Universidad Argentina John F. Kennedy.</p>
+      <p data-i18n="livro.p2">O trabalho circulou para além da banca: foi citado em tese da UNIFESP (2016) e no Wiktionary, no verbete “compersão”, o termo para a alegria sentida com a felicidade do parceiro em outra relação.</p>
+      <p class="muted" data-i18n="livro.p3">Em novembro de 2026, Diana enviou o livro em PDF (77 páginas) para leitura e estudo. Na mentoria, esse material sustenta a discussão de casos de relacionamentos, verdade, ciúme e novas configurações amorosas, com teoria e clínica juntas.</p>
     </div>
   </div>
 </div></section>
 
 <!-- 04 MIDIA — papel quente -->
 <section id="midia" class="reveal sec-alt"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-num">04</span><div><h2>Na TV e nos encontros</h2><p>Entre 2016 e 2018, Diana foi comentarista recorrente na televisão brasileira, levando a psicanálise para debates sobre relacionamentos, saúde e comportamento. Os vídeos dessa fase estão reunidos no canal dela no YouTube.</p>
-  <div class="hero-ctas"><a class="btn" href="https://youtube.com/@diana20573" target="_blank" rel="noopener">Canal no YouTube — Diana Dahre</a><button class="btn btn-ghost" type="button" data-open-highlights>Ver highlights</button></div></div></div>
+  <div class="sec-head rise"><span class="sec-num">04</span><div><h2 data-i18n="midia.h2">Na TV e nos encontros</h2><p data-i18n="midia.intro">Entre 2016 e 2018, Diana foi comentarista recorrente na televisão brasileira, levando a psicanálise para debates sobre relacionamentos, saúde e comportamento. Os vídeos dessa fase estão reunidos no canal dela no YouTube, e os principais estão aqui, para assistir sem sair da página.</p>
+  <div class="hero-ctas"><a class="btn" href="https://youtube.com/@diana20573" target="_blank" rel="noopener" data-i18n="midia.ytBtn">Canal no YouTube — Diana Dahre</a><button class="btn btn-ghost" type="button" data-open-highlights><span data-i18n="cta.highlights">Ver highlights</span></button></div></div></div>
 
-  <div class="frames rise">
-    <figure>
-      <a href="https://youtu.be/il5P4JqkMzA" target="_blank" rel="noopener"><img src="assets/frame-superpop.jpg" alt="Diana Dahre no Super Pop, da RedeTV, em 2016, falando ao microfone no debate sobre poliamor" loading="lazy" decoding="async"></a>
-      <figcaption>Super Pop — RedeTV <i>· 2016</i></figcaption>
+  <div class="videos-head rise"><h3 data-i18n="videos.h3">Assista às participações</h3><span data-i18n="videos.note">Toque para reproduzir aqui mesmo</span></div>
+  <div class="videos">
+    <figure class="vid rise" style="--i:0">
+      <div class="vid-screen">
+        <button class="vid-facade" type="button" data-yt="il5P4JqkMzA" data-i18n-aria="vid1.aria" aria-label="Assistir ao vídeo: Super Pop, RedeTV, 2016">
+          <img src="assets/thumb-il5P4JqkMzA.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+          <span class="vid-play" aria-hidden="true"><svg width="17" height="20" viewBox="0 0 14 16" fill="#fff" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span>
+        </button>
+      </div>
+      <figcaption><strong>Super Pop</strong><span class="vid-topic" data-i18n="vid1.topic">Debate sobre poliamor, em rede nacional</span><span class="vid-meta">RedeTV <i>· 2016</i></span></figcaption>
     </figure>
-    <figure>
-      <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><img src="assets/frame-rit.jpg" alt="Diana Dahre no Nosso Programa, da RIT TV, gesticulando durante o comentário" loading="lazy" decoding="async"></a>
-      <figcaption>Nosso Programa — RIT TV <i>· 2016–2018</i></figcaption>
+    <figure class="vid rise" style="--i:1">
+      <div class="vid-screen">
+        <button class="vid-facade" type="button" data-yt="q9Q7tYtNeEQ" data-i18n-aria="vid2.aria" aria-label="Assistir ao vídeo: Repórter em Ação, Record, 2016">
+          <img src="assets/thumb-q9Q7tYtNeEQ.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+          <span class="vid-play" aria-hidden="true"><svg width="17" height="20" viewBox="0 0 14 16" fill="#fff" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span>
+        </button>
+      </div>
+      <figcaption><strong>Repórter em Ação</strong><span class="vid-topic" data-i18n="vid2.topic">Comentário sobre os strippers virtuais</span><span class="vid-meta">Record <i>· 2016</i></span></figcaption>
     </figure>
-    <figure>
-      <a href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener"><img src="assets/frame-atual.jpg" alt="Diana Dahre em vídeo atual, de óculos, falando direto para a câmera" loading="lazy" decoding="async"></a>
-      <figcaption>Vídeos atuais <i>· @dianadahre_</i></figcaption>
+    <figure class="vid rise" style="--i:2">
+      <div class="vid-screen">
+        <button class="vid-facade" type="button" data-yt="oX5ow_C7Gic" data-i18n-aria="vid3.aria" aria-label="Assistir ao vídeo: Nosso Programa, RIT TV, 2018">
+          <img src="assets/thumb-oX5ow_C7Gic.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+          <span class="vid-play" aria-hidden="true"><svg width="17" height="20" viewBox="0 0 14 16" fill="#fff" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span>
+        </button>
+      </div>
+      <figcaption><strong>Nosso Programa</strong><span class="vid-topic" data-i18n="vid3.topic">A “chupeta digital” e as crianças</span><span class="vid-meta">RIT TV <i>· 2018</i></span></figcaption>
+    </figure>
+    <figure class="vid rise" style="--i:3">
+      <div class="vid-screen">
+        <button class="vid-facade" type="button" data-yt="hjyFW9PUey4" data-i18n-aria="vid4.aria" aria-label="Assistir ao vídeo: Sensacional, RedeTV, 2018">
+          <img src="assets/thumb-hjyFW9PUey4.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+          <span class="vid-play" aria-hidden="true"><svg width="17" height="20" viewBox="0 0 14 16" fill="#fff" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span>
+        </button>
+      </div>
+      <figcaption><strong>Sensacional</strong><span class="vid-topic" data-i18n="vid4.topic">O significado dos sonhos recorrentes</span><span class="vid-meta">RedeTV <i>· 2018</i></span></figcaption>
+    </figure>
+    <figure class="vid rise" style="--i:4">
+      <div class="vid-screen">
+        <button class="vid-facade" type="button" data-yt="hKvElcFR3jE" data-i18n-aria="vid5.aria" aria-label="Assistir ao vídeo: Movimento Jovem, RIT TV, 2016">
+          <img src="assets/thumb-hKvElcFR3jE.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+          <span class="vid-play" aria-hidden="true"><svg width="17" height="20" viewBox="0 0 14 16" fill="#fff" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span>
+        </button>
+      </div>
+      <figcaption><strong>Movimento Jovem</strong><span class="vid-topic" data-i18n="vid5.topic">A ciência da felicidade</span><span class="vid-meta">RIT TV <i>· 2016</i></span></figcaption>
+    </figure>
+    <figure class="vid rise" style="--i:5">
+      <div class="vid-screen">
+        <button class="vid-facade" type="button" data-yt="db1VV8SvHRY" data-i18n-aria="vid6.aria" aria-label="Assistir ao vídeo: De Bem com a Vida, Rede Gospel, 2016">
+          <img src="assets/thumb-db1VV8SvHRY.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+          <span class="vid-play" aria-hidden="true"><svg width="17" height="20" viewBox="0 0 14 16" fill="#fff" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span>
+        </button>
+      </div>
+      <figcaption><strong>De Bem com a Vida</strong><span class="vid-topic" data-i18n="vid6.topic">Participação de Diana Dahre no programa</span><span class="vid-meta">Rede Gospel <i>· 2016</i></span></figcaption>
     </figure>
   </div>
 
   <div class="rise">
-  <article class="media-row"><span class="tag">RedeTV<i>Super Pop · 17/02/2016</i></span><div><h3>Debate sobre poliamor</h3><p>Participação no Super Pop, da RedeTV, debatendo o poliamor em rede nacional — o tema da pesquisa dela, diante do grande público. <a href="https://youtu.be/il5P4JqkMzA" target="_blank" rel="noopener">Assistir ao vídeo</a></p></div></article>
-  <article class="media-row"><span class="tag">Record<i>Repórter em Ação · 10/04/2016</i></span><div><h3>Comentarista no Repórter em Ação</h3><p>Participação como comentarista no programa Repórter em Ação, da Record, em 10 de abril de 2016.</p></div></article>
-  <article class="media-row"><span class="tag">RIT TV<i>2016–2018</i></span><div><h3>Movimento Jovem e Nosso Programa</h3><p>Comentarista recorrente nos dois programas da RIT TV, em episódios sobre a ciência da felicidade, hipocondria, maternidade e profissão, eutanásia e a “chupeta digital”.</p></div></article>
-  <article class="media-row"><span class="tag">RedeTV<i>Sensacional · 2018</i></span><div><h3>Loucuras dos fãs e sonhos recorrentes</h3><p>Participações no Sensacional, da RedeTV, comentando as loucuras dos fãs e o significado dos sonhos recorrentes.</p></div></article>
-  <article class="media-row"><span class="tag">Rede Gospel<i>2016</i></span><div><h3>De Bem com a Vida</h3><p>Participação no programa De Bem com a Vida, da Rede Gospel, em 2016.</p></div></article>
-  <article class="media-row"><span class="tag">ESTOTV<i>Apresentadora</i></span><div><h3>E-Insights e Sem Filtro / No Filter</h3><p>Apresentadora ao lado de Rubén Torrego, em episódios sobre poliamor e suas pesquisas, o casamento de Harry e Meghan, e “O que os olhos não veem, o coração não sente”, com Kelly Savieto.</p></div></article>
-  <article class="media-row"><span class="tag">ESTOTV<i>2018</i></span><div><h3>Homenageada no 3º aniversário do canal</h3><p>Reconhecida pelo canal em seu terceiro aniversário, entre os apresentadores da casa.</p></div></article>
-  <article class="media-row"><span class="tag">São Paulo<i>Dezembro de 2016</i></span><div><h3>Encontro Internacional de Felicidade e Bem-Estar</h3><p>Painelista no painel sobre saúde e felicidade, levando a leitura psicanalítica para um público amplo.</p></div></article>
-  <article class="media-row"><span class="tag">Produto anterior<i>Hotmart</i></span><div><h3>Conexões Mentais — Hotmart</h3><p>Experiência anterior com produto digital em saúde mental, anterior a esta mentoria.</p></div></article>
+  <article class="media-row"><span class="tag">RedeTV<i>Super Pop · 17/02/2016</i></span><div><h3 data-i18n="mr1.h">Debate sobre poliamor</h3><p data-i18n-html="mr1.p">Participação no Super Pop, da RedeTV, debatendo o poliamor em rede nacional — o tema da pesquisa dela, diante do grande público. <a href="https://youtu.be/il5P4JqkMzA" target="_blank" rel="noopener">Assistir ao vídeo</a></p></div></article>
+  <article class="media-row"><span class="tag">Record<i>Repórter em Ação · 10/04/2016</i></span><div><h3 data-i18n="mr2.h">Comentarista no Repórter em Ação</h3><p data-i18n="mr2.p">Participação como comentarista no programa Repórter em Ação, da Record, em 10 de abril de 2016.</p></div></article>
+  <article class="media-row"><span class="tag">RIT TV<i>2016–2018</i></span><div><h3>Movimento Jovem e Nosso Programa</h3><p data-i18n="mr3.p">Comentarista recorrente nos dois programas da RIT TV, em episódios sobre a ciência da felicidade, hipocondria, maternidade e profissão, eutanásia e a “chupeta digital”.</p></div></article>
+  <article class="media-row"><span class="tag">RedeTV<i>Sensacional · 2018</i></span><div><h3 data-i18n="mr4.h">Loucuras dos fãs e sonhos recorrentes</h3><p data-i18n="mr4.p">Participações no Sensacional, da RedeTV, comentando as loucuras dos fãs e o significado dos sonhos recorrentes.</p></div></article>
+  <article class="media-row"><span class="tag">Rede Gospel<i>2016</i></span><div><h3>De Bem com a Vida</h3><p data-i18n="mr5.p">Participação no programa De Bem com a Vida, da Rede Gospel, em 2016.</p></div></article>
+  <article class="media-row"><span class="tag">ESTOTV<i data-i18n="mr6.tag">Apresentadora</i></span><div><h3>E-Insights e Sem Filtro / No Filter</h3><p data-i18n="mr6.p">Apresentadora ao lado de Rubén Torrego, em episódios sobre poliamor e suas pesquisas, o casamento de Harry e Meghan, e “O que os olhos não veem, o coração não sente”, com Kelly Savieto.</p></div></article>
+  <article class="media-row"><span class="tag">ESTOTV<i>2018</i></span><div><h3 data-i18n="mr7.h">Homenageada no 3º aniversário do canal</h3><p data-i18n="mr7.p">Reconhecida pelo canal em seu terceiro aniversário, entre os apresentadores da casa.</p></div></article>
+  <article class="media-row"><span class="tag">São Paulo<i data-i18n="mr8.tag">Dezembro de 2016</i></span><div><h3>Encontro Internacional de Felicidade e Bem-Estar</h3><p data-i18n="mr8.p">Painelista no painel sobre saúde e felicidade, levando a leitura psicanalítica para um público amplo.</p></div></article>
+  <article class="media-row"><span class="tag"><span data-i18n="mr9.tag">Produto anterior</span><i>Hotmart</i></span><div><h3>Conexões Mentais — Hotmart</h3><p data-i18n="mr9.p">Experiência anterior com produto digital em saúde mental, anterior a esta mentoria.</p></div></article>
 
-  <p class="media-foot">Os vídeos das participações na TV estão no canal <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> no YouTube.</p>
+  <p class="media-foot" data-i18n-html="midia.foot">Os vídeos das participações na TV estão no canal <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> no YouTube.</p>
   </div>
 </div></section>
 
 <!-- 05 FORMATO — vinho -->
 <section id="formato" class="reveal sec-wine"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-num">05</span><div><h2>Formato da mentoria</h2><p>Quatro frentes que se combinam. A hospedagem da mentoria segue o caminho que a própria Diana indicou: a plataforma Mentorfy.</p></div></div>
+  <div class="sec-head rise"><span class="sec-num">05</span><div><h2 data-i18n="form.h2">Formato da mentoria</h2><p data-i18n="form.intro">Quatro frentes que se combinam. A hospedagem da mentoria segue o caminho que a própria Diana indicou: a plataforma Mentorfy.</p></div></div>
   <div class="steps rise">
-    <article class="step"><b>01</b><div><h3>Encontros de mentoria</h3><p>Encontros com Diana para trabalhar os quatro módulos, na ordem da estrutura.</p></div></article>
-    <article class="step"><b>02</b><div><h3>Estudo dirigido</h3><p>Leitura orientada dos volumes da Edição Standard Brasileira, com roteiro por módulo.</p></div></article>
-    <article class="step"><b>03</b><div><h3>Supervisão de casos</h3><p>Casos dos alunos apresentados e discutidos em grupo, com devolutiva dela.</p></div></article>
-    <article class="step"><b>04</b><div><h3>Material de apoio</h3><p>Material de apoio aos encontros e ao estudo, reunido na plataforma Mentorfy.</p></div></article>
+    <article class="step"><b>01</b><div><h3 data-i18n="step1.h">Encontros de mentoria</h3><p data-i18n="step1.p">Encontros com Diana para trabalhar os quatro módulos, na ordem da estrutura.</p></div></article>
+    <article class="step"><b>02</b><div><h3 data-i18n="step2.h">Estudo dirigido</h3><p data-i18n="step2.p">Leitura orientada dos volumes da Edição Standard Brasileira, com roteiro por módulo.</p></div></article>
+    <article class="step"><b>03</b><div><h3 data-i18n="step3.h">Supervisão de casos</h3><p data-i18n="step3.p">Casos dos alunos apresentados e discutidos em grupo, com devolutiva dela.</p></div></article>
+    <article class="step"><b>04</b><div><h3 data-i18n="step4.h">Material de apoio</h3><p data-i18n="step4.p">Material de apoio aos encontros e ao estudo, reunido na plataforma Mentorfy.</p></div></article>
   </div>
 
   <div class="forwhom rise">
     <div>
-      <h3>Para quem é</h3>
-      <div class="prose"><p>Psicanalistas, psicólogos e terapeutas em início de clínica, ou em fase de consolidação, que querem pacientes sem depender de sorte, escuta sem improviso e teoria com lastro no texto de Freud.</p></div>
+      <h3 data-i18n="for.h">Para quem é</h3>
+      <div class="prose"><p data-i18n="for.p">Psicanalistas, psicólogos e terapeutas em início de clínica, ou em fase de consolidação, que querem pacientes sem depender de sorte, escuta sem improviso e teoria com lastro no texto de Freud.</p></div>
     </div>
     <div>
-      <h3>Para quem não é</h3>
-      <div class="prose"><p class="muted">Quem procura fórmula rápida de captação, promessa de agenda cheia em 30 dias ou resumo de Freud sem ler Freud. Esta mentoria exige leitura, caso e tempo, como a clínica exige.</p></div>
+      <h3 data-i18n="notfor.h">Para quem não é</h3>
+      <div class="prose"><p class="muted" data-i18n="notfor.p">Quem procura fórmula rápida de captação, promessa de agenda cheia em 30 dias ou resumo de Freud sem ler Freud. Esta mentoria exige leitura, caso e tempo, como a clínica exige.</p></div>
     </div>
   </div>
 
   <div class="faq rise">
-    <h3>Perguntas frequentes</h3>
-    <details><summary>Preciso já ter pacientes para entrar?</summary><p>Não. O Módulo 1 existe justamente para quem está construindo a clínica. Quem já atende entra direto na consolidação: permanência, indicação e supervisão de casos.</p></details>
-    <details><summary>Preciso ter os 24 volumes da Imago?</summary><p>O Módulo 4 trabalha sobre a Edição Standard Brasileira da Editora Imago, Volumes 1 ao 24, com estudo dirigido por blocos. Você pode acompanhar o ritmo dos blocos conforme monta sua biblioteca.</p></details>
-    <details><summary>A mentoria é online?</summary><p>Diana vive na Suécia e atende brasileiros pelo mundo online. A mentoria segue a mesma lógica, com encontros e material reunidos na plataforma Mentorfy.</p></details>
-    <details><summary>Quanto custa e quando começa?</summary><p>Investimento, datas e vagas são definidos por turma e informados na conversa inicial, sem valor fechado nesta página. Agende a análise inicial de 30 minutos ou chame no Instagram @dianadahre_ para receber as condições da próxima turma.</p></details>
+    <h3 data-i18n="faq.h">Perguntas frequentes</h3>
+    <details><summary data-i18n="faq1.q">Preciso já ter pacientes para entrar?</summary><p data-i18n="faq1.a">Não. O Módulo 1 existe justamente para quem está construindo a clínica. Quem já atende entra direto na consolidação: permanência, indicação e supervisão de casos.</p></details>
+    <details><summary data-i18n="faq2.q">Preciso ter os 24 volumes da Imago?</summary><p data-i18n="faq2.a">O Módulo 4 trabalha sobre a Edição Standard Brasileira da Editora Imago, Volumes 1 ao 24, com estudo dirigido por blocos. Você pode acompanhar o ritmo dos blocos conforme monta sua biblioteca.</p></details>
+    <details><summary data-i18n="faq3.q">A mentoria é online?</summary><p data-i18n="faq3.a">Diana vive na Suécia e atende brasileiros pelo mundo online. A mentoria segue a mesma lógica, com encontros e material reunidos na plataforma Mentorfy.</p></details>
+    <details><summary data-i18n="faq4.q">Quanto custa e quando começa?</summary><p data-i18n="faq4.a">Investimento, datas e vagas são definidos por turma e informados na conversa inicial, sem valor fechado nesta página. Agende a análise inicial de 30 minutos ou chame no Instagram @dianadahre_ para receber as condições da próxima turma.</p></details>
   </div>
 </div></section>
 
 <!-- CTA -->
 <div class="cta-band"><div class="wrap">
   <hr class="cta-rule">
-  <p class="cta-label">Próximo passo</p>
-  <h2>Sua clínica pode se sustentar. Começa com uma conversa.</h2>
-  <p>Agende a análise inicial de 30 minutos com Diana ou fale com ela no Instagram. É nessa conversa que você recebe formato, investimento e as condições da próxima turma da mentoria.</p>
+  <p class="cta-label" data-i18n="cta.label">Próximo passo</p>
+  <h2 data-i18n="cta.h2">Sua clínica pode se sustentar. Começa com uma conversa.</h2>
+  <p data-i18n="cta.p">Agende a análise inicial de 30 minutos com Diana ou fale com ela no Instagram. É nessa conversa que você recebe formato, investimento e as condições da próxima turma da mentoria.</p>
   <div class="hero-ctas">
-    <a class="btn" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendar análise inicial — 30 min</a>
+    <a class="btn" href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener" data-i18n="cta.book30">Agendar análise inicial — 30 min</a>
     <a class="btn btn-ghost" href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener">Instagram — @dianadahre_</a>
   </div>
 </div></div>
 </main>
 
-<div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-label="Vídeo de highlights de Diana Dahre" hidden>
+<div class="vmodal" id="videoModal" role="dialog" aria-modal="true" data-i18n-aria="modal.aria" aria-label="Vídeo de highlights de Diana Dahre" hidden>
   <div class="vmodal-box">
-    <button class="vmodal-close" id="videoModalClose" type="button" aria-label="Fechar vídeo">&times;</button>
+    <button class="vmodal-close" id="videoModalClose" type="button" data-i18n-aria="modal.close" aria-label="Fechar vídeo">&times;</button>
     <video id="highlightsVideo" controls playsinline preload="none" poster="assets/diva-freud.jpg">
       <source src="assets/highlights.mp4" type="video/mp4">
-      Seu navegador não reproduz vídeo HTML5.
+      <span data-i18n="modal.fallback">Seu navegador não reproduz vídeo HTML5.</span>
     </video>
-    <p class="vmodal-cap">Diana Dahre na TV e nos vídeos atuais: os melhores momentos, com som.</p>
+    <p class="vmodal-cap" data-i18n="modal.cap">Diana Dahre na TV e nos vídeos atuais: os melhores momentos, com som.</p>
   </div>
 </div>
 
 <footer><div class="wrap">
-  <span><strong style="color:var(--ink)">Diana Dahre</strong> — Psicanalista. Terapia online no exterior, Brasil — Suécia.</span>
-  <span><a href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener">@dianadahre_</a> · <a href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener">Agendamento</a></span>
+  <span data-i18n-html="foot.left"><strong style="color:var(--ink)">Diana Dahre</strong> — Psicanalista. Terapia online no exterior, Brasil — Suécia.</span>
+  <span><a href="https://www.instagram.com/dianadahre_" target="_blank" rel="noopener">@dianadahre_</a> · <a href="https://dianadahrepsi.lovable.app/" target="_blank" rel="noopener" data-i18n="foot.book">Agendamento</a></span>
 </div></footer>
 
 <script>
@@ -573,6 +662,23 @@ footer a:hover{color:var(--wine)}
   if(closeBtn) closeBtn.addEventListener('click', closeHighlights);
   if(modal) modal.addEventListener('click', function(ev){ if(ev.target === modal) closeHighlights(); });
   document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && modal && !modal.hidden) closeHighlights(); });
+
+  /* TV videos — light facade: the player iframe is only created on click,
+     so the page loads no YouTube code until someone presses play. */
+  document.querySelectorAll('.vid-facade').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-yt');
+      if(!id) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      frame.title = btn.getAttribute('aria-label') || '';
+      frame.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture');
+      frame.setAttribute('allowfullscreen', '');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      btn.replaceWith(frame);
+      frame.focus();
+    });
+  });
 
   /* Background video — light by design: it only loads and plays when the
      hero is on screen, the tab is visible, motion is allowed and the
@@ -640,12 +746,357 @@ footer a:hover{color:var(--wine)}
   });
   var btn = document.getElementById('toggleAll');
   function allOpen(){ var o=true; modules.forEach(function(m){ if(!m.classList.contains('open')) o=false; }); return o; }
-  function updateToggleLabel(){ if(btn) btn.textContent = allOpen() ? 'Recolher todos os módulos' : 'Expandir todos os módulos'; }
+  function updateToggleLabel(){ if(btn) btn.textContent = allOpen() ? T[curLang]['ment.collapse'] : T[curLang]['ment.expand']; }
   if(btn){ btn.addEventListener('click', function(){
     var target = !allOpen();
     modules.forEach(function(m){ m.classList.toggle('open', target); m.querySelector('.module-head').setAttribute('aria-expanded', target ? 'true' : 'false'); });
     updateToggleLabel();
-  }); updateToggleLabel(); }
+  }); }
+
+  /* ============ IDIOMAS — PT (padrão) · EN · ES ============
+     Proper names, program titles and the mentorship's name are never
+     translated; everything else is, and the choice is remembered. */
+  var T = {
+  pt: {
+    'meta.title':'Diana Dahre — Mentoria | A Clínica que se Sustenta',
+    'meta.desc':'Mentoria de Diana Dahre, psicanalista com +23 anos de clínica. Como conseguir pacientes, como atender, como abordar casos clínicos e Teoria Freudiana Crítica na Edição Standard Brasileira, Imago, Vol. 1 ao 24.',
+    'brand.sub':'Psicanalista · Mentoria',
+    'nav.aria':'Navegação','nav.sobre':'Sobre','nav.mentoria':'Mentoria','nav.livro':'O livro','nav.midia':'Na mídia','nav.formato':'Formato','nav.cta':'Agendar conversa',
+    'lang.aria':'Selecionar idioma',
+    'hero.bgAria':'Assistir ao vídeo de highlights de Diana Dahre, com som','hero.bgTitle':'Clique para ver os highlights com som',
+    'hero.meta':'Mentoria — Psicanalistas, psicólogos, terapeutas',
+    'hero.divaAlt':'O divã de Freud isolado sobre o fundo vinho: coberto de tapetes persas, com almofadas de veludo e o tapete pendurado atrás dele, sem parede nem piso',
+    'hero.line':'A clínica que se sustenta: <strong>pacientes, escuta, caso e Freud lido criticamente.</strong>',
+    'cta.book30':'Agendar análise inicial — 30 min','cta.book':'Agendar análise inicial','cta.highlights':'Ver highlights',
+    'stat1.n':'+23 anos','stat1.l':'de clínica psicanalítica','stat2.n':'Brasil — Suécia','stat2.l':'atendimento online, pelo mundo','stat3.n':'4.033','stat3.l':'seguidores no Instagram','stat4.l':'publicações em @dianadahre_',
+    'sobre.h2':'Quem é Diana Dahre',
+    'sobre.p1':'Mary Laura Diana Dahre é psicanalista. Mora na Suécia e, de lá, cuida de brasileiros espalhados pelo mundo: gente que migrou, recomeçou, e carrega a distância dentro da própria história.',
+    'sobre.p2':'São mais de 23 anos escutando ansiedade, depressão e relacionamentos. No Instagram, fala direto para a câmera, sem julgamento e sem fórmula pronta: sobre o brasileiro no exterior, o esgotamento de quem não consegue parar, a pessoa boa que ultrapassa o próprio limite, o medo de amar depois de uma separação e o corpo que não lê datas no calendário quando precisa descansar.',
+    'sobre.p3':'Essa mesma clínica, construída paciente a paciente, é a matéria desta mentoria. Não um método importado: o que funcionou, o que falhou e o que sustenta uma prática ao longo de duas décadas.',
+    'dl.formacao.k':'Formação','dl.formacao.v':'Psicanalista; Mestrado em Psicanálise, Universidad Argentina John F. Kennedy',
+    'dl.clinica.k':'Clínica','dl.clinica.v':'+23 anos cuidando de brasileiros pelo mundo',
+    'dl.base.k':'Base','dl.base.v':'Suécia, atendimento online no exterior',
+    'dl.temas.k':'Temas','dl.temas.v':'Ansiedade, depressão e relacionamentos',
+    'dl.pesquisa.k':'Pesquisa','dl.pesquisa.v':'Autora de estudo sobre poliamor (2013), citado em tese da UNIFESP (2016)',
+    'dl.tv.v':'Apresentadora na ESTOTV, ao lado de Rubén Torrego; comentarista recorrente de TV entre 2016 e 2018 (RedeTV, Record, RIT TV, Rede Gospel)',
+    'themes.h3':'Os temas que ela escuta todos os dias',
+    'theme1.h':'Brasileiros no exterior','theme1.p':'Imigração, recomeço em outra língua e a solidão de quem constrói a vida longe de casa.',
+    'theme2.h':'Burnout e fadiga social','theme2.p':'Esgotamento, cansaço que o descanso não resolve e a dificuldade de parar.',
+    'theme3.h':'Limites','theme3.p':'A pessoa boa que diz sim para tudo e ultrapassa o próprio limite até adoecer.',
+    'theme4.h':'Relacionamentos','theme4.p':'Vínculos, separações e novas formas de amar, incluindo a não-monogamia.',
+    'theme5.h':'Medo de amar','theme5.p':'O medo de perder a paz conquistada depois de uma separação e de abrir espaço para alguém.',
+    'theme6.h':'Descanso e corpo','theme6.p':'O corpo que não lê datas: por que parar também é trabalho psíquico.',
+    'ment.h2':'Estrutura da mentoria',
+    'ment.intro':'Quatro módulos, na ordem em que uma clínica se constrói. Primeiro ela precisa existir no mundo. Depois, sustentar a escuta. Depois, ler casos. E, por baixo de tudo, Freud lido na fonte, com crítica.',
+    'ment.expand':'Expandir todos os módulos','ment.collapse':'Recolher todos os módulos',
+    'm1.t':'Como conseguir pacientes','m1.s':'A clínica existe no mundo',
+    'm1l1.t':'Posicionamento: quem você escuta, para quem você fala','m1l1.p':'A partir da experiência dela: mais de 23 anos, brasileiros pelo mundo, um nicho claro que nasceu da clínica real, não de um plano de marketing.',
+    'm1l2.t':'Presença pública sem virar coach','m1l2.p':'Conteúdo que nasce da clínica — limites, burnout, relacionamentos, imigração — do jeito que ela faz no @dianadahre_: direto, acolhedor, sem promessa milagrosa.',
+    'm1l3.t':'A análise inicial de 30 minutos','m1l3.p':'Como oferecer, conduzir e converter a primeira conversa em processo, sem vender terapia como produto.',
+    'm1l4.t':'Indicação e permanência','m1l4.p':'Por que um paciente fica, por que indica outro, e a ética do boca a boca que sustenta uma agenda por anos.',
+    'm1l5.t':'Plataforma e rotina comercial simples','m1l5.p':'Mentorfy, agenda e Instagram organizados numa rotina leve, que não rouba o tempo da clínica.',
+    'm2.t':'Como atender','m2.s':'O setting e a escuta',
+    'm2l1.t':'Primeira sessão','m2l1.p':'Contrato, enquadre, honorários, faltas, e as diferenças entre online e presencial, ditas com clareza desde o início.',
+    'm2l2.t':'Escuta psicanalítica','m2l2.p':'Associação livre e atenção flutuante na prática. E o que não fazer: aconselhar, julgar, fechar o sentido cedo demais.',
+    'm2l3.t':'Transferência e contratransferência','m2l3.p':'Como elas aparecem no atendimento real e o que fazer com o que o paciente desperta em você.',
+    'm2l4.t':'Tempo, silêncio e fim da sessão','m2l4.p':'Manejo do tempo, do silêncio, da interrupção e do encerramento, sem rigidez e sem improviso.',
+    'm2l5.t':'Atendimento online e no exterior','m2l5.p':'Fuso, língua, cultura e a solidão do imigrante. A especialidade dela, vivida de dentro, da Suécia para o mundo.',
+    'm3.t':'Como abordar casos clínicos','m3.s':'Do relato ao caso',
+    'm3l1.t':'Como ouvir um caso','m3l1.p':'Demanda, sintoma, repetição: escutar o que retorna, não só o que é contado.',
+    'm3l2.t':'Construção do caso','m3l2.p':'Da narrativa à hipótese: direção do tratamento e o ponto de impasse onde o trabalho trava.',
+    'm3l3.t':'Relacionamentos e não-monogamia','m3l3.p':'Casos de poliamor e novas configurações amorosas, a partir do livro e da pesquisa dela sobre o tema (2013).',
+    'm3l4.t':'Ansiedade, depressão, burnout e limites','m3l4.p':'Os temas centrais da clínica dela, trabalhados como caso, não como diagnóstico de manual.',
+    'm3l5.t':'Supervisão de casos dos alunos','m3l5.p':'Apresentação, discussão coletiva e devolutiva dela, sem expor a identidade de nenhum paciente.',
+    'm4.t':'Teoria Freudiana Crítica','m4.s':'Freud lido na Edição Standard Brasileira — Imago, Vol. 1 ao 24',
+    'm4.intro':'Base única do módulo: as <strong style="color:var(--ink)">Obras Completas de Freud, Edição Standard Brasileira, Editora Imago, Volumes 1 ao 24</strong>. Leitura crítica, no texto. Não é resumo de apostila.',
+    'm4l1.t':'Volumes 1 a 3 — Origens','m4l1.p':'Os Estudos sobre a Histeria e o nascimento da interpretação como método.',
+    'm4l2.t':'Volumes 4 e 5 — O sonho e o cotidiano','m4l2.p':'A Interpretação dos Sonhos e a psicopatologia da vida cotidiana: onde o inconsciente aparece.',
+    'm4l3.t':'Volumes 7, 11 e 14 — Sexualidade e metapsicologia','m4l3.p':'Os Três Ensaios sobre a Teoria da Sexualidade e os textos metapsicológicos.',
+    'm4l4.t':'Volumes 17 a 19 — A virada de 1920','m4l4.p':'Além do Princípio do Prazer, O Eu e o Isso, a pulsão de morte e o que muda na clínica depois dela.',
+    'm4l5.t':'Volumes 20 a 23 — Angústia e civilização','m4l5.p':'Inibições, Sintoma e Angústia; O Mal-Estar na Civilização; Moisés e o Monoteísmo.',
+    'm4l6.t':'Volume 24 e leitura crítica final','m4l6.p':'O que fica de Freud hoje, o que se critica e o que ainda se sustenta na clínica contemporânea.',
+    'livro.h2':'A pesquisa que virou referência','livro.intro':'Antes de ser tema de rede social, o poliamor foi objeto de pesquisa acadêmica dela. É essa autoridade que entra no Módulo 3.',
+    'livro.coverAria':'Capa tipográfica do livro sobre poliamor','livro.bcTop':'Pesquisa · Psicanálise',
+    'livro.p1':'<strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) nasceu como projeto de pesquisa do Mestrado em Psicanálise da Universidad Argentina John F. Kennedy.',
+    'livro.p2':'O trabalho circulou para além da banca: foi citado em tese da UNIFESP (2016) e no Wiktionary, no verbete “compersão”, o termo para a alegria sentida com a felicidade do parceiro em outra relação.',
+    'livro.p3':'Em novembro de 2026, Diana enviou o livro em PDF (77 páginas) para leitura e estudo. Na mentoria, esse material sustenta a discussão de casos de relacionamentos, verdade, ciúme e novas configurações amorosas, com teoria e clínica juntas.',
+    'midia.h2':'Na TV e nos encontros',
+    'midia.intro':'Entre 2016 e 2018, Diana foi comentarista recorrente na televisão brasileira, levando a psicanálise para debates sobre relacionamentos, saúde e comportamento. Os vídeos dessa fase estão reunidos no canal dela no YouTube, e os principais estão aqui, para assistir sem sair da página.',
+    'midia.ytBtn':'Canal no YouTube — Diana Dahre',
+    'videos.h3':'Assista às participações','videos.note':'Toque para reproduzir aqui mesmo',
+    'vid1.aria':'Assistir ao vídeo: Super Pop, RedeTV, 2016','vid1.topic':'Debate sobre poliamor, em rede nacional',
+    'vid2.aria':'Assistir ao vídeo: Repórter em Ação, Record, 2016','vid2.topic':'Comentário sobre os strippers virtuais',
+    'vid3.aria':'Assistir ao vídeo: Nosso Programa, RIT TV, 2018','vid3.topic':'A “chupeta digital” e as crianças',
+    'vid4.aria':'Assistir ao vídeo: Sensacional, RedeTV, 2018','vid4.topic':'O significado dos sonhos recorrentes',
+    'vid5.aria':'Assistir ao vídeo: Movimento Jovem, RIT TV, 2016','vid5.topic':'A ciência da felicidade',
+    'vid6.aria':'Assistir ao vídeo: De Bem com a Vida, Rede Gospel, 2016','vid6.topic':'Participação de Diana Dahre no programa',
+    'mr1.h':'Debate sobre poliamor','mr1.p':'Participação no Super Pop, da RedeTV, debatendo o poliamor em rede nacional — o tema da pesquisa dela, diante do grande público. <a href="https://youtu.be/il5P4JqkMzA" target="_blank" rel="noopener">Assistir ao vídeo</a>',
+    'mr2.h':'Comentarista no Repórter em Ação','mr2.p':'Participação como comentarista no programa Repórter em Ação, da Record, em 10 de abril de 2016.',
+    'mr3.p':'Comentarista recorrente nos dois programas da RIT TV, em episódios sobre a ciência da felicidade, hipocondria, maternidade e profissão, eutanásia e a “chupeta digital”.',
+    'mr4.h':'Loucuras dos fãs e sonhos recorrentes','mr4.p':'Participações no Sensacional, da RedeTV, comentando as loucuras dos fãs e o significado dos sonhos recorrentes.',
+    'mr5.p':'Participação no programa De Bem com a Vida, da Rede Gospel, em 2016.',
+    'mr6.tag':'Apresentadora','mr6.p':'Apresentadora ao lado de Rubén Torrego, em episódios sobre poliamor e suas pesquisas, o casamento de Harry e Meghan, e “O que os olhos não veem, o coração não sente”, com Kelly Savieto.',
+    'mr7.h':'Homenageada no 3º aniversário do canal','mr7.p':'Reconhecida pelo canal em seu terceiro aniversário, entre os apresentadores da casa.',
+    'mr8.tag':'Dezembro de 2016','mr8.p':'Painelista no painel sobre saúde e felicidade, levando a leitura psicanalítica para um público amplo.',
+    'mr9.tag':'Produto anterior','mr9.p':'Experiência anterior com produto digital em saúde mental, anterior a esta mentoria.',
+    'midia.foot':'Os vídeos das participações na TV estão no canal <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> no YouTube.',
+    'form.h2':'Formato da mentoria','form.intro':'Quatro frentes que se combinam. A hospedagem da mentoria segue o caminho que a própria Diana indicou: a plataforma Mentorfy.',
+    'step1.h':'Encontros de mentoria','step1.p':'Encontros com Diana para trabalhar os quatro módulos, na ordem da estrutura.',
+    'step2.h':'Estudo dirigido','step2.p':'Leitura orientada dos volumes da Edição Standard Brasileira, com roteiro por módulo.',
+    'step3.h':'Supervisão de casos','step3.p':'Casos dos alunos apresentados e discutidos em grupo, com devolutiva dela.',
+    'step4.h':'Material de apoio','step4.p':'Material de apoio aos encontros e ao estudo, reunido na plataforma Mentorfy.',
+    'for.h':'Para quem é','for.p':'Psicanalistas, psicólogos e terapeutas em início de clínica, ou em fase de consolidação, que querem pacientes sem depender de sorte, escuta sem improviso e teoria com lastro no texto de Freud.',
+    'notfor.h':'Para quem não é','notfor.p':'Quem procura fórmula rápida de captação, promessa de agenda cheia em 30 dias ou resumo de Freud sem ler Freud. Esta mentoria exige leitura, caso e tempo, como a clínica exige.',
+    'faq.h':'Perguntas frequentes',
+    'faq1.q':'Preciso já ter pacientes para entrar?','faq1.a':'Não. O Módulo 1 existe justamente para quem está construindo a clínica. Quem já atende entra direto na consolidação: permanência, indicação e supervisão de casos.',
+    'faq2.q':'Preciso ter os 24 volumes da Imago?','faq2.a':'O Módulo 4 trabalha sobre a Edição Standard Brasileira da Editora Imago, Volumes 1 ao 24, com estudo dirigido por blocos. Você pode acompanhar o ritmo dos blocos conforme monta sua biblioteca.',
+    'faq3.q':'A mentoria é online?','faq3.a':'Diana vive na Suécia e atende brasileiros pelo mundo online. A mentoria segue a mesma lógica, com encontros e material reunidos na plataforma Mentorfy.',
+    'faq4.q':'Quanto custa e quando começa?','faq4.a':'Investimento, datas e vagas são definidos por turma e informados na conversa inicial, sem valor fechado nesta página. Agende a análise inicial de 30 minutos ou chame no Instagram @dianadahre_ para receber as condições da próxima turma.',
+    'cta.label':'Próximo passo','cta.h2':'Sua clínica pode se sustentar. Começa com uma conversa.',
+    'cta.p':'Agende a análise inicial de 30 minutos com Diana ou fale com ela no Instagram. É nessa conversa que você recebe formato, investimento e as condições da próxima turma da mentoria.',
+    'modal.aria':'Vídeo de highlights de Diana Dahre','modal.close':'Fechar vídeo','modal.fallback':'Seu navegador não reproduz vídeo HTML5.','modal.cap':'Diana Dahre na TV e nos vídeos atuais: os melhores momentos, com som.',
+    'foot.left':'<strong style="color:var(--ink)">Diana Dahre</strong> — Psicanalista. Terapia online no exterior, Brasil — Suécia.','foot.book':'Agendamento'
+  },
+  en: {
+    'meta.title':'Diana Dahre — Mentorship | The Practice That Sustains Itself',
+    'meta.desc':'Mentorship by Diana Dahre, a psychoanalyst with 23+ years of clinical practice. How to get patients, how to see patients, how to approach clinical cases, and Critical Freudian Theory in the Brazilian Standard Edition, Imago, Vols. 1 to 24.',
+    'brand.sub':'Psychoanalyst · Mentorship',
+    'nav.aria':'Navigation','nav.sobre':'About','nav.mentoria':'Mentorship','nav.livro':'The book','nav.midia':'In the media','nav.formato':'Format','nav.cta':'Book a conversation',
+    'lang.aria':'Select language',
+    'hero.bgAria':'Watch Diana Dahre’s highlights video, with sound','hero.bgTitle':'Click to watch the highlights with sound',
+    'hero.meta':'Mentorship — Psychoanalysts, psychologists, therapists',
+    'hero.divaAlt':'Freud’s couch isolated on the wine background: covered in Persian rugs, with velvet cushions and the rug hanging behind it, no wall and no floor',
+    'hero.line':'The practice that sustains itself: <strong>patients, listening, the case, and Freud read critically.</strong>',
+    'cta.book30':'Book the initial analysis — 30 min','cta.book':'Book the initial analysis','cta.highlights':'Watch highlights',
+    'stat1.n':'23+ years','stat1.l':'of psychoanalytic practice','stat2.n':'Brazil — Sweden','stat2.l':'online sessions, worldwide','stat3.n':'4,033','stat3.l':'followers on Instagram','stat4.l':'posts on @dianadahre_',
+    'sobre.h2':'Who is Diana Dahre',
+    'sobre.p1':'Mary Laura Diana Dahre is a psychoanalyst. She lives in Sweden and, from there, looks after Brazilians spread across the world: people who migrated, started over, and carry distance inside their own story.',
+    'sobre.p2':'It is more than 23 years of listening to anxiety, depression and relationships. On Instagram she speaks straight to the camera, with no judgment and no ready-made formula: about Brazilians abroad, the exhaustion of those who cannot stop, the good person who goes past their own limit, the fear of loving after a separation, and the body that does not read calendar dates when it needs to rest.',
+    'sobre.p3':'That same practice, built patient by patient, is the substance of this mentorship. Not an imported method: what worked, what failed, and what sustains a practice over two decades.',
+    'dl.formacao.k':'Training','dl.formacao.v':'Psychoanalyst; Master’s in Psychoanalysis, Universidad Argentina John F. Kennedy',
+    'dl.clinica.k':'Practice','dl.clinica.v':'23+ years looking after Brazilians around the world',
+    'dl.base.k':'Base','dl.base.v':'Sweden, online practice abroad',
+    'dl.temas.k':'Themes','dl.temas.v':'Anxiety, depression and relationships',
+    'dl.pesquisa.k':'Research','dl.pesquisa.v':'Author of a study on polyamory (2013), cited in a UNIFESP thesis (2016)',
+    'dl.tv.v':'Host at ESTOTV, alongside Rubén Torrego; recurring TV commentator between 2016 and 2018 (RedeTV, Record, RIT TV, Rede Gospel)',
+    'themes.h3':'The themes she listens to every day',
+    'theme1.h':'Brazilians abroad','theme1.p':'Immigration, starting over in another language, and the loneliness of building a life far from home.',
+    'theme2.h':'Burnout and social fatigue','theme2.p':'Exhaustion, a tiredness that rest does not fix, and the difficulty of stopping.',
+    'theme3.h':'Limits','theme3.p':'The good person who says yes to everything and goes past their own limit until they fall ill.',
+    'theme4.h':'Relationships','theme4.p':'Bonds, separations and new ways of loving, including non-monogamy.',
+    'theme5.h':'Fear of loving','theme5.p':'The fear of losing the peace won after a separation, and of making room for someone.',
+    'theme6.h':'Rest and the body','theme6.p':'The body does not read dates: why stopping is also psychic work.',
+    'ment.h2':'Mentorship structure',
+    'ment.intro':'Four modules, in the order in which a practice is built. First it has to exist in the world. Then, sustain the listening. Then, read cases. And, underneath it all, Freud read at the source, critically.',
+    'ment.expand':'Expand all modules','ment.collapse':'Collapse all modules',
+    'm1.t':'How to get patients','m1.s':'The practice exists in the world',
+    'm1l1.t':'Positioning: who you listen to, who you speak to','m1l1.p':'From her own experience: more than 23 years, Brazilians around the world, a clear niche born from real clinical work, not from a marketing plan.',
+    'm1l2.t':'A public presence without becoming a coach','m1l2.p':'Content that is born from the practice — limits, burnout, relationships, immigration — the way she does it at @dianadahre_: direct, welcoming, no miracle promises.',
+    'm1l3.t':'The 30-minute initial analysis','m1l3.p':'How to offer, conduct and turn the first conversation into a process, without selling therapy as a product.',
+    'm1l4.t':'Referral and continuity','m1l4.p':'Why a patient stays, why they refer someone else, and the ethics of the word of mouth that sustains a schedule for years.',
+    'm1l5.t':'Platform and a simple business routine','m1l5.p':'Mentorfy, calendar and Instagram organized into a light routine that does not steal time from the practice.',
+    'm2.t':'How to see patients','m2.s':'The setting and the listening',
+    'm2l1.t':'First session','m2l1.p':'Contract, setting, fees, missed sessions, and the differences between online and in person, stated clearly from the start.',
+    'm2l2.t':'Psychoanalytic listening','m2l2.p':'Free association and free-floating attention in practice. And what not to do: advise, judge, close the meaning too early.',
+    'm2l3.t':'Transference and countertransference','m2l3.p':'How they show up in real sessions and what to do with what the patient awakens in you.',
+    'm2l4.t':'Time, silence and the end of the session','m2l4.p':'Handling time, silence, interruption and closing, with neither rigidity nor improvisation.',
+    'm2l5.t':'Online practice and practice abroad','m2l5.p':'Time zones, language, culture and the immigrant’s loneliness. Her specialty, lived from the inside, from Sweden to the world.',
+    'm3.t':'How to approach clinical cases','m3.s':'From the account to the case',
+    'm3l1.t':'How to listen to a case','m3l1.p':'Demand, symptom, repetition: listening to what returns, not only to what is told.',
+    'm3l2.t':'Construction of the case','m3l2.p':'From the narrative to the hypothesis: the direction of the treatment and the point of impasse where the work stalls.',
+    'm3l3.t':'Relationships and non-monogamy','m3l3.p':'Cases of polyamory and new configurations of love, drawn from her book and her research on the subject (2013).',
+    'm3l4.t':'Anxiety, depression, burnout and limits','m3l4.p':'The central themes of her practice, worked as cases, not as textbook diagnoses.',
+    'm3l5.t':'Supervision of students’ cases','m3l5.p':'Presentation, collective discussion and her feedback, without exposing any patient’s identity.',
+    'm4.t':'Critical Freudian Theory','m4.s':'Freud read in the Brazilian Standard Edition — Imago, Vols. 1 to 24',
+    'm4.intro':'The module’s single source: Freud’s <strong style="color:var(--ink)">Complete Works, Brazilian Standard Edition, Editora Imago, Volumes 1 to 24</strong>. Critical reading, in the text itself. Not a study-guide summary.',
+    'm4l1.t':'Volumes 1 to 3 — Origins','m4l1.p':'The Studies on Hysteria and the birth of interpretation as a method.',
+    'm4l2.t':'Volumes 4 and 5 — Dreams and everyday life','m4l2.p':'The Interpretation of Dreams and the psychopathology of everyday life: where the unconscious appears.',
+    'm4l3.t':'Volumes 7, 11 and 14 — Sexuality and metapsychology','m4l3.p':'The Three Essays on the Theory of Sexuality and the metapsychological papers.',
+    'm4l4.t':'Volumes 17 to 19 — The turn of 1920','m4l4.p':'Beyond the Pleasure Principle, The Ego and the Id, the death drive, and what changes in the practice after them.',
+    'm4l5.t':'Volumes 20 to 23 — Anxiety and civilization','m4l5.p':'Inhibitions, Symptoms and Anxiety; Civilization and Its Discontents; Moses and Monotheism.',
+    'm4l6.t':'Volume 24 and the final critical reading','m4l6.p':'What remains of Freud today, what is criticized, and what still holds up in contemporary practice.',
+    'livro.h2':'The research that became a reference','livro.intro':'Before it was a social-media topic, polyamory was the object of her academic research. That is the authority that goes into Module 3.',
+    'livro.coverAria':'Typographic cover of the book on polyamory','livro.bcTop':'Research · Psychoanalysis',
+    'livro.p1':'<strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) began as a research project in the Master’s in Psychoanalysis at Universidad Argentina John F. Kennedy.',
+    'livro.p2':'The work travelled beyond the examination board: it was cited in a UNIFESP thesis (2016) and in Wiktionary, in the entry “compersão”, the term for the joy felt at a partner’s happiness in another relationship.',
+    'livro.p3':'In November 2026, Diana sent the book as a PDF (77 pages) for reading and study. In the mentorship, this material grounds the discussion of cases involving relationships, truth, jealousy and new configurations of love, with theory and practice together.',
+    'midia.h2':'On TV and at events',
+    'midia.intro':'Between 2016 and 2018, Diana was a recurring commentator on Brazilian television, bringing psychoanalysis to debates about relationships, health and behaviour. The videos from that period are gathered on her YouTube channel, and the main ones are here, to watch without leaving this page.',
+    'midia.ytBtn':'YouTube channel — Diana Dahre',
+    'videos.h3':'Watch the appearances','videos.note':'Tap to play right here',
+    'vid1.aria':'Watch the video: Super Pop, RedeTV, 2016','vid1.topic':'A debate on polyamory, on national television',
+    'vid2.aria':'Watch the video: Repórter em Ação, Record, 2016','vid2.topic':'Commentary on the virtual strippers',
+    'vid3.aria':'Watch the video: Nosso Programa, RIT TV, 2018','vid3.topic':'The “digital pacifier” and children',
+    'vid4.aria':'Watch the video: Sensacional, RedeTV, 2018','vid4.topic':'The meaning of recurring dreams',
+    'vid5.aria':'Watch the video: Movimento Jovem, RIT TV, 2016','vid5.topic':'The science of happiness',
+    'vid6.aria':'Watch the video: De Bem com a Vida, Rede Gospel, 2016','vid6.topic':'Diana Dahre’s appearance on the show',
+    'mr1.h':'A debate on polyamory','mr1.p':'Appearance on RedeTV’s Super Pop, debating polyamory on national television — the subject of her research, before a mass audience. <a href="https://youtu.be/il5P4JqkMzA" target="_blank" rel="noopener">Watch the video</a>',
+    'mr2.h':'Commentator on Repórter em Ação','mr2.p':'Appearance as a commentator on Record’s Repórter em Ação, on 10 April 2016.',
+    'mr3.p':'Recurring commentator on both RIT TV shows, in episodes on the science of happiness, hypochondria, motherhood and career, euthanasia and the “digital pacifier”.',
+    'mr4.h':'Fans’ excesses and recurring dreams','mr4.p':'Appearances on RedeTV’s Sensacional, commenting on fans’ excesses and the meaning of recurring dreams.',
+    'mr5.p':'Appearance on Rede Gospel’s De Bem com a Vida, in 2016.',
+    'mr6.tag':'Host','mr6.p':'Host alongside Rubén Torrego, in episodes on polyamory and her research, the wedding of Harry and Meghan, and “What the eyes don’t see, the heart doesn’t feel”, with Kelly Savieto.',
+    'mr7.h':'Honoured at the channel’s 3rd anniversary','mr7.p':'Recognized by the channel at its third anniversary, among its hosts.',
+    'mr8.tag':'December 2016','mr8.p':'Panellist on the health and happiness panel, bringing the psychoanalytic reading to a wide audience.',
+    'mr9.tag':'Earlier product','mr9.p':'Earlier experience with a digital product in mental health, before this mentorship.',
+    'midia.foot':'The videos of her TV appearances are on the <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> channel on YouTube.',
+    'form.h2':'Mentorship format','form.intro':'Four fronts that combine. The mentorship is hosted along the path Diana herself indicated: the Mentorfy platform.',
+    'step1.h':'Mentorship sessions','step1.p':'Sessions with Diana to work through the four modules, in the order of the structure.',
+    'step2.h':'Guided study','step2.p':'Guided reading of the Brazilian Standard Edition volumes, with a route map for each module.',
+    'step3.h':'Case supervision','step3.p':'Students’ cases presented and discussed in the group, with her feedback.',
+    'step4.h':'Support material','step4.p':'Material supporting the sessions and the study, gathered on the Mentorfy platform.',
+    'for.h':'Who it is for','for.p':'Psychoanalysts, psychologists and therapists starting their practice, or consolidating it, who want patients without depending on luck, listening without improvisation, and theory grounded in Freud’s text.',
+    'notfor.h':'Who it is not for','notfor.p':'Anyone looking for a quick client-acquisition formula, the promise of a full schedule in 30 days, or a summary of Freud without reading Freud. This mentorship demands reading, cases and time, as the practice demands.',
+    'faq.h':'Frequently asked questions',
+    'faq1.q':'Do I need to have patients already to join?','faq1.a':'No. Module 1 exists precisely for those who are building their practice. Those who already see patients go straight into consolidation: continuity, referrals and case supervision.',
+    'faq2.q':'Do I need to own the 24 Imago volumes?','faq2.a':'Module 4 works from the Brazilian Standard Edition by Editora Imago, Volumes 1 to 24, with guided study in blocks. You can follow the pace of the blocks as you build your library.',
+    'faq3.q':'Is the mentorship online?','faq3.a':'Diana lives in Sweden and sees Brazilians around the world online. The mentorship follows the same logic, with sessions and material gathered on the Mentorfy platform.',
+    'faq4.q':'How much does it cost, and when does it start?','faq4.a':'Investment, dates and places are set for each cohort and shared in the initial conversation; there is no fixed price on this page. Book the 30-minute initial analysis or message her on Instagram @dianadahre_ to receive the conditions for the next cohort.',
+    'cta.label':'Next step','cta.h2':'Your practice can sustain itself. It starts with a conversation.',
+    'cta.p':'Book the 30-minute initial analysis with Diana or talk to her on Instagram. That conversation is where you receive the format, the investment and the conditions for the next mentorship cohort.',
+    'modal.aria':'Diana Dahre highlights video','modal.close':'Close video','modal.fallback':'Your browser does not play HTML5 video.','modal.cap':'Diana Dahre on TV and in her current videos: the best moments, with sound.',
+    'foot.left':'<strong style="color:var(--ink)">Diana Dahre</strong> — Psychoanalyst. Online therapy abroad, Brazil — Sweden.','foot.book':'Booking'
+  },
+  es: {
+    'meta.title':'Diana Dahre — Mentoría | La clínica que se sostiene',
+    'meta.desc':'Mentoría de Diana Dahre, psicoanalista con +23 años de clínica. Cómo conseguir pacientes, cómo atender, cómo abordar casos clínicos y Teoría Freudiana Crítica en la Edición Standard Brasileña, Imago, Vol. 1 al 24.',
+    'brand.sub':'Psicoanalista · Mentoría',
+    'nav.aria':'Navegación','nav.sobre':'Sobre','nav.mentoria':'Mentoría','nav.livro':'El libro','nav.midia':'En los medios','nav.formato':'Formato','nav.cta':'Agendar una conversación',
+    'lang.aria':'Seleccionar idioma',
+    'hero.bgAria':'Ver el video de momentos destacados de Diana Dahre, con sonido','hero.bgTitle':'Haz clic para ver los momentos destacados con sonido',
+    'hero.meta':'Mentoría — Psicoanalistas, psicólogos, terapeutas',
+    'hero.divaAlt':'El diván de Freud aislado sobre el fondo vino: cubierto de alfombras persas, con cojines de terciopelo y la alfombra colgada detrás de él, sin pared ni suelo',
+    'hero.line':'La clínica que se sostiene: <strong>pacientes, escucha, caso y Freud leído críticamente.</strong>',
+    'cta.book30':'Agendar el análisis inicial — 30 min','cta.book':'Agendar el análisis inicial','cta.highlights':'Ver momentos destacados',
+    'stat1.n':'+23 años','stat1.l':'de clínica psicoanalítica','stat2.n':'Brasil — Suecia','stat2.l':'atención en línea, por el mundo','stat3.n':'4.033','stat3.l':'seguidores en Instagram','stat4.l':'publicaciones en @dianadahre_',
+    'sobre.h2':'Quién es Diana Dahre',
+    'sobre.p1':'Mary Laura Diana Dahre es psicoanalista. Vive en Suecia y, desde allí, atiende a brasileños repartidos por el mundo: personas que migraron, volvieron a empezar y llevan la distancia dentro de su propia historia.',
+    'sobre.p2':'Son más de 23 años escuchando ansiedad, depresión y relaciones. En Instagram habla directo a la cámara, sin juzgar y sin fórmulas prefabricadas: sobre el brasileño en el exterior, el agotamiento de quien no logra parar, la persona buena que supera su propio límite, el miedo a amar después de una separación y el cuerpo que no lee fechas en el calendario cuando necesita descansar.',
+    'sobre.p3':'Esa misma clínica, construida paciente a paciente, es la materia de esta mentoría. No un método importado: lo que funcionó, lo que falló y lo que sostiene una práctica a lo largo de dos décadas.',
+    'dl.formacao.k':'Formación','dl.formacao.v':'Psicoanalista; Maestría en Psicoanálisis, Universidad Argentina John F. Kennedy',
+    'dl.clinica.k':'Clínica','dl.clinica.v':'+23 años atendiendo a brasileños por el mundo',
+    'dl.base.k':'Base','dl.base.v':'Suecia, atención en línea en el exterior',
+    'dl.temas.k':'Temas','dl.temas.v':'Ansiedad, depresión y relaciones',
+    'dl.pesquisa.k':'Investigación','dl.pesquisa.v':'Autora de un estudio sobre el poliamor (2013), citado en una tesis de la UNIFESP (2016)',
+    'dl.tv.v':'Presentadora en ESTOTV, junto a Rubén Torrego; comentarista recurrente de TV entre 2016 y 2018 (RedeTV, Record, RIT TV, Rede Gospel)',
+    'themes.h3':'Los temas que escucha todos los días',
+    'theme1.h':'Brasileños en el exterior','theme1.p':'Inmigración, un nuevo comienzo en otro idioma y la soledad de quien construye su vida lejos de casa.',
+    'theme2.h':'Burnout y fatiga social','theme2.p':'Agotamiento, un cansancio que el descanso no resuelve y la dificultad de parar.',
+    'theme3.h':'Límites','theme3.p':'La persona buena que dice sí a todo y supera su propio límite hasta enfermar.',
+    'theme4.h':'Relaciones','theme4.p':'Vínculos, separaciones y nuevas formas de amar, incluida la no monogamia.',
+    'theme5.h':'Miedo a amar','theme5.p':'El miedo a perder la paz conquistada después de una separación y a abrir espacio para alguien.',
+    'theme6.h':'Descanso y cuerpo','theme6.p':'El cuerpo no lee fechas: por qué parar también es trabajo psíquico.',
+    'ment.h2':'Estructura de la mentoría',
+    'ment.intro':'Cuatro módulos, en el orden en que se construye una clínica. Primero tiene que existir en el mundo. Después, sostener la escucha. Después, leer casos. Y, por debajo de todo, Freud leído en la fuente, con crítica.',
+    'ment.expand':'Expandir todos los módulos','ment.collapse':'Contraer todos los módulos',
+    'm1.t':'Cómo conseguir pacientes','m1.s':'La clínica existe en el mundo',
+    'm1l1.t':'Posicionamiento: a quién escuchas, para quién hablas','m1l1.p':'Desde su propia experiencia: más de 23 años, brasileños por el mundo, un nicho claro que nació de la clínica real, no de un plan de marketing.',
+    'm1l2.t':'Presencia pública sin volverse coach','m1l2.p':'Contenido que nace de la clínica — límites, burnout, relaciones, inmigración — como ella lo hace en @dianadahre_: directo, acogedor, sin promesas milagrosas.',
+    'm1l3.t':'El análisis inicial de 30 minutos','m1l3.p':'Cómo ofrecer, conducir y convertir la primera conversación en un proceso, sin vender la terapia como un producto.',
+    'm1l4.t':'Recomendación y permanencia','m1l4.p':'Por qué un paciente se queda, por qué recomienda a otro, y la ética del boca a boca que sostiene una agenda durante años.',
+    'm1l5.t':'Plataforma y rutina comercial simple','m1l5.p':'Mentorfy, agenda e Instagram organizados en una rutina ligera, que no roba tiempo a la clínica.',
+    'm2.t':'Cómo atender','m2.s':'El encuadre y la escucha',
+    'm2l1.t':'Primera sesión','m2l1.p':'Contrato, encuadre, honorarios, faltas, y las diferencias entre lo en línea y lo presencial, dichas con claridad desde el inicio.',
+    'm2l2.t':'Escucha psicoanalítica','m2l2.p':'Asociación libre y atención flotante en la práctica. Y lo que no hay que hacer: aconsejar, juzgar, cerrar el sentido demasiado pronto.',
+    'm2l3.t':'Transferencia y contratransferencia','m2l3.p':'Cómo aparecen en la atención real y qué hacer con lo que el paciente despierta en ti.',
+    'm2l4.t':'Tiempo, silencio y fin de la sesión','m2l4.p':'Manejo del tiempo, del silencio, de la interrupción y del cierre, sin rigidez y sin improvisación.',
+    'm2l5.t':'Atención en línea y en el exterior','m2l5.p':'Husos horarios, idioma, cultura y la soledad del inmigrante. Su especialidad, vivida desde dentro, de Suecia para el mundo.',
+    'm3.t':'Cómo abordar casos clínicos','m3.s':'Del relato al caso',
+    'm3l1.t':'Cómo escuchar un caso','m3l1.p':'Demanda, síntoma, repetición: escuchar lo que regresa, no solo lo que se cuenta.',
+    'm3l2.t':'Construcción del caso','m3l2.p':'De la narrativa a la hipótesis: la dirección del tratamiento y el punto de impasse donde el trabajo se traba.',
+    'm3l3.t':'Relaciones y no monogamia','m3l3.p':'Casos de poliamor y nuevas configuraciones amorosas, a partir de su libro y de su investigación sobre el tema (2013).',
+    'm3l4.t':'Ansiedad, depresión, burnout y límites','m3l4.p':'Los temas centrales de su clínica, trabajados como caso, no como diagnóstico de manual.',
+    'm3l5.t':'Supervisión de casos de los alumnos','m3l5.p':'Presentación, discusión colectiva y su devolución, sin exponer la identidad de ningún paciente.',
+    'm4.t':'Teoría Freudiana Crítica','m4.s':'Freud leído en la Edición Standard Brasileña — Imago, Vol. 1 al 24',
+    'm4.intro':'Base única del módulo: las <strong style="color:var(--ink)">Obras Completas de Freud, Edición Standard Brasileña, Editora Imago, Volúmenes 1 al 24</strong>. Lectura crítica, en el texto. No es un resumen de apuntes.',
+    'm4l1.t':'Volúmenes 1 a 3 — Orígenes','m4l1.p':'Los Estudios sobre la histeria y el nacimiento de la interpretación como método.',
+    'm4l2.t':'Volúmenes 4 y 5 — El sueño y lo cotidiano','m4l2.p':'La interpretación de los sueños y la psicopatología de la vida cotidiana: donde aparece el inconsciente.',
+    'm4l3.t':'Volúmenes 7, 11 y 14 — Sexualidad y metapsicología','m4l3.p':'Los Tres ensayos sobre la teoría de la sexualidad y los textos metapsicológicos.',
+    'm4l4.t':'Volúmenes 17 a 19 — El giro de 1920','m4l4.p':'Más allá del principio del placer, El yo y el ello, la pulsión de muerte y lo que cambia en la clínica después de ella.',
+    'm4l5.t':'Volúmenes 20 a 23 — Angustia y civilización','m4l5.p':'Inhibición, síntoma y angustia; El malestar en la cultura; Moisés y el monoteísmo.',
+    'm4l6.t':'Volumen 24 y lectura crítica final','m4l6.p':'Lo que queda de Freud hoy, lo que se critica y lo que todavía se sostiene en la clínica contemporánea.',
+    'livro.h2':'La investigación que se volvió referencia','livro.intro':'Antes de ser tema de redes sociales, el poliamor fue objeto de su investigación académica. Es esa autoridad la que entra en el Módulo 3.',
+    'livro.coverAria':'Portada tipográfica del libro sobre el poliamor','livro.bcTop':'Investigación · Psicoanálisis',
+    'livro.p1':'<strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) nació como proyecto de investigación de la Maestría en Psicoanálisis de la Universidad Argentina John F. Kennedy.',
+    'livro.p2':'El trabajo circuló más allá del tribunal: fue citado en una tesis de la UNIFESP (2016) y en el Wikcionario, en la entrada “compersão”, el término para la alegría que se siente ante la felicidad de la pareja en otra relación.',
+    'livro.p3':'En noviembre de 2026, Diana envió el libro en PDF (77 páginas) para lectura y estudio. En la mentoría, ese material sostiene la discusión de casos de relaciones, verdad, celos y nuevas configuraciones amorosas, con teoría y clínica juntas.',
+    'midia.h2':'En la TV y en los encuentros',
+    'midia.intro':'Entre 2016 y 2018, Diana fue comentarista recurrente en la televisión brasileña, llevando el psicoanálisis a debates sobre relaciones, salud y comportamiento. Los videos de esa etapa están reunidos en su canal de YouTube, y los principales están aquí, para verlos sin salir de la página.',
+    'midia.ytBtn':'Canal de YouTube — Diana Dahre',
+    'videos.h3':'Mira las participaciones','videos.note':'Toca para reproducir aquí mismo',
+    'vid1.aria':'Ver el video: Super Pop, RedeTV, 2016','vid1.topic':'Debate sobre el poliamor, en televisión nacional',
+    'vid2.aria':'Ver el video: Repórter em Ação, Record, 2016','vid2.topic':'Comentario sobre los strippers virtuales',
+    'vid3.aria':'Ver el video: Nosso Programa, RIT TV, 2018','vid3.topic':'El “chupete digital” y los niños',
+    'vid4.aria':'Ver el video: Sensacional, RedeTV, 2018','vid4.topic':'El significado de los sueños recurrentes',
+    'vid5.aria':'Ver el video: Movimento Jovem, RIT TV, 2016','vid5.topic':'La ciencia de la felicidad',
+    'vid6.aria':'Ver el video: De Bem com a Vida, Rede Gospel, 2016','vid6.topic':'Participación de Diana Dahre en el programa',
+    'mr1.h':'Debate sobre el poliamor','mr1.p':'Participación en Super Pop, de RedeTV, debatiendo el poliamor en televisión nacional: el tema de su investigación, ante el gran público. <a href="https://youtu.be/il5P4JqkMzA" target="_blank" rel="noopener">Ver el video</a>',
+    'mr2.h':'Comentarista en Repórter em Ação','mr2.p':'Participación como comentarista en el programa Repórter em Ação, de Record, el 10 de abril de 2016.',
+    'mr3.p':'Comentarista recurrente en los dos programas de RIT TV, en episodios sobre la ciencia de la felicidad, la hipocondría, la maternidad y la profesión, la eutanasia y el “chupete digital”.',
+    'mr4.h':'Locuras de los fans y sueños recurrentes','mr4.p':'Participaciones en Sensacional, de RedeTV, comentando las locuras de los fans y el significado de los sueños recurrentes.',
+    'mr5.p':'Participación en el programa De Bem com a Vida, de Rede Gospel, en 2016.',
+    'mr6.tag':'Presentadora','mr6.p':'Presentadora junto a Rubén Torrego, en episodios sobre el poliamor y sus investigaciones, la boda de Harry y Meghan, y “Lo que los ojos no ven, el corazón no siente”, con Kelly Savieto.',
+    'mr7.h':'Homenajeada en el 3.º aniversario del canal','mr7.p':'Reconocida por el canal en su tercer aniversario, entre los presentadores de la casa.',
+    'mr8.tag':'Diciembre de 2016','mr8.p':'Panelista en el panel sobre salud y felicidad, llevando la lectura psicoanalítica a un público amplio.',
+    'mr9.tag':'Producto anterior','mr9.p':'Experiencia anterior con un producto digital en salud mental, anterior a esta mentoría.',
+    'midia.foot':'Los videos de sus participaciones en TV están en el canal <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> en YouTube.',
+    'form.h2':'Formato de la mentoría','form.intro':'Cuatro frentes que se combinan. La mentoría se aloja por el camino que la propia Diana indicó: la plataforma Mentorfy.',
+    'step1.h':'Encuentros de mentoría','step1.p':'Encuentros con Diana para trabajar los cuatro módulos, en el orden de la estructura.',
+    'step2.h':'Estudio dirigido','step2.p':'Lectura guiada de los volúmenes de la Edición Standard Brasileña, con una ruta por módulo.',
+    'step3.h':'Supervisión de casos','step3.p':'Casos de los alumnos presentados y discutidos en grupo, con su devolución.',
+    'step4.h':'Material de apoyo','step4.p':'Material de apoyo a los encuentros y al estudio, reunido en la plataforma Mentorfy.',
+    'for.h':'Para quién es','for.p':'Psicoanalistas, psicólogos y terapeutas que inician su clínica, o están en fase de consolidación, que quieren pacientes sin depender de la suerte, escucha sin improvisación y teoría con respaldo en el texto de Freud.',
+    'notfor.h':'Para quién no es','notfor.p':'Quien busca una fórmula rápida de captación, la promesa de una agenda llena en 30 días o un resumen de Freud sin leer a Freud. Esta mentoría exige lectura, casos y tiempo, como la clínica exige.',
+    'faq.h':'Preguntas frecuentes',
+    'faq1.q':'¿Necesito ya tener pacientes para entrar?','faq1.a':'No. El Módulo 1 existe justamente para quien está construyendo su clínica. Quien ya atiende entra directo en la consolidación: permanencia, recomendación y supervisión de casos.',
+    'faq2.q':'¿Necesito tener los 24 volúmenes de Imago?','faq2.a':'El Módulo 4 trabaja sobre la Edición Standard Brasileña de la Editora Imago, Volúmenes 1 al 24, con estudio dirigido por bloques. Puedes seguir el ritmo de los bloques a medida que armas tu biblioteca.',
+    'faq3.q':'¿La mentoría es en línea?','faq3.a':'Diana vive en Suecia y atiende en línea a brasileños por el mundo. La mentoría sigue la misma lógica, con encuentros y material reunidos en la plataforma Mentorfy.',
+    'faq4.q':'¿Cuánto cuesta y cuándo empieza?','faq4.a':'La inversión, las fechas y los cupos se definen por grupo y se informan en la conversación inicial, sin un valor cerrado en esta página. Agenda el análisis inicial de 30 minutos o escríbele por Instagram @dianadahre_ para recibir las condiciones del próximo grupo.',
+    'cta.label':'Próximo paso','cta.h2':'Tu clínica puede sostenerse. Empieza con una conversación.',
+    'cta.p':'Agenda el análisis inicial de 30 minutos con Diana o háblale por Instagram. En esa conversación recibes el formato, la inversión y las condiciones del próximo grupo de la mentoría.',
+    'modal.aria':'Video de momentos destacados de Diana Dahre','modal.close':'Cerrar video','modal.fallback':'Tu navegador no reproduce video HTML5.','modal.cap':'Diana Dahre en la TV y en sus videos actuales: los mejores momentos, con sonido.',
+    'foot.left':'<strong style="color:var(--ink)">Diana Dahre</strong> — Psicoanalista. Terapia en línea en el exterior, Brasil — Suecia.','foot.book':'Reservar'
+  }};
+  var curLang = 'pt';
+  var langBtns = document.querySelectorAll('[data-lang-btn]');
+  function setLang(lang, save){
+    if(!T[lang]) lang = 'pt';
+    curLang = lang;
+    var d = T[lang];
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+    document.title = d['meta.title'];
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute('content', d['meta.desc']);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = d[el.getAttribute('data-i18n')];
+      if(v != null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v = d[el.getAttribute('data-i18n-html')];
+      if(v != null) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var v = d[el.getAttribute('data-i18n-aria')];
+      if(v != null) el.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var v = d[el.getAttribute('data-i18n-alt')];
+      if(v != null) el.setAttribute('alt', v);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el){
+      var v = d[el.getAttribute('data-i18n-title')];
+      if(v != null) el.setAttribute('title', v);
+    });
+    langBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === lang ? 'true' : 'false'); });
+    updateToggleLabel();
+    if(save){ try{ localStorage.setItem('dd-lang', lang); }catch(e){} }
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang-btn'), true); });
+  });
+  var savedLang = null;
+  try{ savedLang = localStorage.getItem('dd-lang'); }catch(e){}
+  setLang(savedLang && T[savedLang] ? savedLang : 'pt', false);
 })();
 </script>
 </body>
