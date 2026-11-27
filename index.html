@@ -245,17 +245,21 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .faq summary::-webkit-details-marker{display:none}
 .faq details p{margin:0;padding:0 0 20px;color:var(--muted);font-size:16px;max-width:640px}
 
-/* CTA — black block, wine used once as the rule */
-.cta-band{background:var(--ink);color:var(--paper);padding:96px 0}
-.cta-band .cta-rule{width:56px;height:6px;background:var(--wine);border:none;margin:0 0 24px}
-@media(prefers-color-scheme:dark){.cta-band{background:#000}}
-.cta-band h2{color:var(--paper);font-size:clamp(32px,5vw,54px);max-width:640px}
-.cta-band p{color:color-mix(in srgb, var(--paper) 72%, transparent);max-width:540px;margin-top:18px}
-.cta-band .btn{background:var(--paper);color:var(--ink) !important;border-color:var(--paper)}
-.cta-band .btn:hover{background:var(--wine);border-color:var(--wine);color:#fff !important}
-.cta-band .btn-ghost{background:transparent;color:var(--paper) !important;border-color:color-mix(in srgb, var(--paper) 55%, transparent)}
-.cta-band .btn-ghost:hover{border-color:var(--wine);color:var(--wine) !important;background:transparent}
-.cta-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb, var(--paper) 65%, transparent);margin:0 0 14px}
+/* CTA — black block, always. Its paper tones are pinned locally, never
+   read from the global palette: in dark mode --paper flips to near-black,
+   which once turned this whole band black-on-black. Wine appears once,
+   as the rule; the button hover borrows the deep wine instead. */
+.cta-band{background:#0B0B0B;color:#F4F1EA;padding:96px 0;
+  --ink:#F4F1EA; --muted:#A9A49A; --faint:#CFC9BE;
+  --line:#F4F1EA; --line-soft:#2B2B28}
+.cta-band .cta-rule{width:56px;height:6px;background:#D98E9A;border:none;margin:0 0 24px}
+.cta-band h2{color:#F4F1EA;font-size:clamp(32px,5vw,54px);max-width:640px}
+.cta-band p{color:rgba(244,241,234,.78);max-width:540px;margin-top:18px}
+.cta-band .btn{background:#F4F1EA;color:#0B0B0B !important;border-color:#F4F1EA}
+.cta-band .btn:hover{background:#6E1423;border-color:#6E1423;color:#fff !important}
+.cta-band .btn-ghost{background:transparent;color:#F4F1EA !important;border-color:rgba(244,241,234,.55)}
+.cta-band .btn-ghost:hover{border-color:#F4F1EA;color:#fff !important;background:rgba(244,241,234,.08)}
+.cta-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,234,.72);margin:0 0 14px}
 
 /* video modal — slow fade only */
 .vmodal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,8,.92);opacity:0;transition:opacity .5s ease}
