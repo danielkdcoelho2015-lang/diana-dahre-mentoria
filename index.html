@@ -39,7 +39,7 @@ h1,h2,h3,h4{font-family:var(--head);text-transform:uppercase;margin:0;font-weigh
 
 /* layout — strict grid, left aligned */
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top:76px}
+section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top:124px}
 
 /* sections as color chapters — flat fields from her palette, one accent each.
    Local variables are remapped per field so every component follows. */
@@ -65,20 +65,25 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .rise.will.in{opacity:1;transform:none}
 
 /* topbar — part of the poster field, stays pinned so the language
-   switcher and the booking link are always at hand */
+   switcher and the booking link are always at hand. Built with real
+   air: a tall bar with generous padding on wide screens; where the
+   row would squeeze (the EN/ES menus run long), it opens into two
+   rows instead — name and languages on top, navigation below a
+   hairline rule. See the 1120px query further down. */
 .topbar{background:var(--field);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 0 rgba(0,0,0,.18)}
-.topbar-in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:16px 0 12px}
-.brand{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:0;text-transform:uppercase;color:#fff;text-decoration:none;line-height:.9}
-.brand small{display:block;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:6px}
-.topbar-right{display:flex;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.nav{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}
-.nav a{color:#fff;text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent;transition:border-color .25s ease,color .25s ease}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;padding:28px 28px 26px}
+.brand{font-family:var(--head);font-weight:800;font-size:28px;letter-spacing:.005em;text-transform:uppercase;color:#fff;text-decoration:none;line-height:.92;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:8px}
+.topbar-right{display:flex;align-items:center;gap:28px}
+.nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:9px 0;border-bottom:1px solid transparent;transition:border-color .25s ease,color .25s ease}
 .nav a:hover{border-bottom-color:#fff}
 .nav a.cta{border-bottom:1px solid #fff}
 
-/* language switcher — three letters, filed like the archive */
-.lang-switch{display:flex;align-items:baseline;gap:2px;padding-bottom:2px}
-.lang-switch button{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.55);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 7px;border-bottom:2px solid transparent;transition:color .25s ease,border-color .25s ease}
+/* language switcher — three letters, filed like the archive,
+   set off from the navigation by a hairline, like a card divider */
+.lang-switch{display:flex;align-items:center;gap:2px;border-left:1px solid rgba(255,255,255,.32);padding-left:16px}
+.lang-switch button{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.55);font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:8px 7px;border-bottom:2px solid transparent;transition:color .25s ease,border-color .25s ease}
 .lang-switch button:hover{color:#fff}
 .lang-switch button[aria-pressed="true"]{color:#fff;border-bottom-color:#fff}
 .lang-switch .sep{color:rgba(255,255,255,.35);font-family:var(--mono);font-size:11px;user-select:none}
@@ -278,12 +283,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 footer a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--wine);transition:color .25s ease}
 footer a:hover{color:var(--wine)}
 
+/* topbar, two rows — below this width the single row would squeeze
+   the brand, the (longer) EN/ES navigation and the language switcher,
+   so the bar opens up: brand left and languages right on the first
+   row, the full navigation on its own row under a hairline rule.
+   .topbar-right dissolves (display:contents) so its children take
+   part in the bar's own flex layout and can be ordered. */
+@media(max-width:1120px){
+  .topbar-in{flex-wrap:wrap;column-gap:20px;row-gap:18px;padding:24px 28px 22px}
+  .topbar-right{display:contents}
+  .brand{order:1}
+  .lang-switch{order:2;margin-left:auto}
+  .nav{order:3;flex-basis:100%;border-top:1px solid rgba(255,255,255,.22);padding-top:16px;row-gap:6px}
+  section{scroll-margin-top:176px}
+}
 @media(max-width:900px){
   .book-grid,.forwhom,.two-col{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .stat{border-right:none;border-bottom:1px solid var(--line-soft);padding-bottom:18px}
   .module-body{padding-left:0}
-  .nav a:not(.cta){display:none}
   .media-row{grid-template-columns:1fr;gap:6px}
   .sec-head{grid-template-columns:1fr;gap:10px}
   .sec-num{border-top:none;border-left:6px solid var(--wine);padding-top:0;padding-left:10px}
@@ -300,10 +318,17 @@ footer a:hover{color:var(--wine)}
 }
 @media(max-width:560px){
   .wrap{padding:0 20px}
-  .topbar-in{flex-wrap:wrap;row-gap:10px;padding-bottom:10px}
-  .topbar-right{width:100%;justify-content:space-between;align-items:center}
-  .nav{flex:none}
-  section{padding:68px 0 76px}
+  /* topbar on phones — still two rows, nothing hidden, nothing
+     squeezed: the name keeps its size, the navigation wraps onto a
+     second line of its own row when the labels run long */
+  .topbar-in{padding:21px 20px 19px;row-gap:15px}
+  .brand{font-size:27px}
+  .brand small{font-size:10px;margin-top:7px}
+  .nav{gap:6px 24px;padding-top:13px}
+  .nav a{font-size:11.5px;padding:10px 0}
+  .lang-switch{padding-left:14px}
+  .lang-switch button{padding:9px 6px}
+  section{padding:68px 0 76px;scroll-margin-top:208px}
   .poster-wrap{padding:22px 0 60px}
   .poster-meta{flex-wrap:wrap;row-gap:4px}
   .poster-ctas .btn{flex:1 1 100%}
@@ -319,6 +344,12 @@ footer a:hover{color:var(--wine)}
   .vid:nth-child(n+2){border-top:1px solid var(--line-soft)}
   .videos-head{flex-direction:column;gap:4px}
   .videos-head span{text-align:left}
+}
+/* very narrow phones — the name steps down one notch so it still
+   shares the first row with the language switcher */
+@media(max-width:380px){
+  .brand{font-size:24px}
+  .nav{gap:6px 18px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
