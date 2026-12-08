@@ -9,19 +9,18 @@
 <meta name="description" content="Mentoria de Diana Dahre, psicanalista com +23 anos de clínica. Como conseguir pacientes, como atender, como abordar casos clínicos e Teoria Freudiana Crítica na Edição Standard Brasileira, Imago, Vol. 1 ao 24.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FFFFFF; --paper-alt:#F4F1EA; --ink:#0B0B0B; --muted:#5C5851; --faint:#8A857D;
   --wine:#6E1423; --wine-deep:#4A0E18;
   --field:#7A1626; --field-deep:#4E0D19;
-  --orange:#AE4715;
   --line:#0B0B0B; --line-soft:#E3DED3;
-  /* three voices — Franklin shouts the poster, Newsreader reads the book,
-     Plex Mono files the archive */
-  --head:"Libre Franklin", "Arial Narrow", Helvetica, sans-serif;
-  --serif:"Newsreader", Georgia, "Times New Roman", serif;
-  --mono:"IBM Plex Mono", Consolas, "Courier New", monospace;
+  /* three voices — Archivo shouts the poster and files the labels,
+     Source Serif reads the book */
+  --head:"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono:"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --ease:cubic-bezier(.22,.61,.21,1);
 }
 @media (prefers-color-scheme: dark){
@@ -41,19 +40,19 @@ h1,h2,h3,h4{font-family:var(--head);text-transform:uppercase;margin:0;font-weigh
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top:124px}
 
-/* sections as color chapters — flat fields from her palette, one accent each.
-   Local variables are remapped per field so every component follows. */
-.sec-alt{background:var(--paper-alt)}
-.sec-orange{background:var(--orange);border-top:none;color:#FFF6EC;
-  --ink:#FFF6EC; --muted:rgba(255,241,227,.86); --faint:rgba(255,241,227,.62);
-  --line:#FFF6EC; --line-soft:rgba(255,246,236,.32); --wine:#1C0D05; --wine-deep:#000000}
-.sec-black{background:#0B0B0B;border-top:none;color:#F4F1EA;
-  --ink:#F4F1EA; --muted:#A9A49A; --faint:#7D786E;
-  --line:#F4F1EA; --line-soft:#2B2B28; --wine:#D97B3F; --wine-deep:#EBA96E}
-.sec-wine{background:#57101D;border-top:none;color:#FFFFFF;
-  --ink:#FFFFFF; --muted:rgba(255,255,255,.84); --faint:rgba(255,255,255,.58);
-  --line:#FFFFFF; --line-soft:rgba(255,255,255,.30); --wine:#E79A5B; --wine-deep:#F2BC8A}
-.sec-black .book-cover{background:#6E1423}
+/* sections — one palette everywhere: paper, or the house wine in two
+   depths (the main field, and a deeper wine). No chapter changes color
+   family. Wine fields pin their own tones as literals so the dark
+   scheme can never flip them. Local variables are remapped per field
+   so every component follows; the accent on wine is a pale blush tint
+   of the same wine, never another hue. */
+.sec-wine{background:#7A1626;border-top:none;color:#FFFFFF;
+  --ink:#FFFFFF; --muted:rgba(255,255,255,.85); --faint:rgba(255,255,255,.6);
+  --line:#FFFFFF; --line-soft:rgba(255,255,255,.3); --wine:#EFB9C1; --wine-deep:#F6D9DE; --paper:#4A0E18}
+.sec-wine-deep{background:#4A0E18;border-top:none;color:#FFFFFF;
+  --ink:#FFFFFF; --muted:rgba(255,255,255,.85); --faint:rgba(255,255,255,.6);
+  --line:#FFFFFF; --line-soft:rgba(255,255,255,.3); --wine:#EFB9C1; --wine-deep:#F6D9DE; --paper:#2E0810}
+.sec-wine .book-cover{background:#4A0E18}
 
 /* reveal — quiet fade for sections; fade + small rise for inner blocks.
    Content is visible by default; JS adds .will only when it can reveal it. */
@@ -118,7 +117,7 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .poster-line strong{font-weight:700}
 .poster-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .poster-side{display:flex;justify-content:flex-end}
-.poster-title{writing-mode:vertical-rl;font-size:clamp(80px,13.5vh,150px);font-weight:900;line-height:.94;letter-spacing:-.01em;color:#fff;white-space:nowrap;text-transform:uppercase}
+.poster-title{writing-mode:vertical-rl;font-family:var(--head);font-stretch:76%;font-size:clamp(80px,13.5vh,150px);font-weight:900;line-height:.94;letter-spacing:0;color:#fff;white-space:nowrap;text-transform:uppercase}
 
 /* stats — quiet strip under the poster */
 .stats-band{border-bottom:2px solid var(--line)}
@@ -142,7 +141,7 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .prose{max-width:680px}
 .prose p{margin:0 0 18px;font-size:17.5px;line-height:1.75}
 .prose p.muted{color:var(--muted)}
-.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 
 /* definition list */
 .dlist{border-top:1px solid var(--line)}
@@ -153,7 +152,7 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 /* themes list */
 .themes{margin-top:76px}
 .themes > h3{font-size:24px;margin-bottom:6px}
-.theme-row{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:17px 0;border-bottom:1px solid var(--line-soft)}
+.theme-row{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:17px 0;border-bottom:1px solid var(--line-soft)}
 .theme-row:first-of-type{border-top:1px solid var(--line);margin-top:16px}
 .theme-row h4{font-size:16px;letter-spacing:-.01em;padding-top:2px;transition:color .25s ease}
 .theme-row:hover h4{color:var(--wine)}
@@ -184,11 +183,10 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .module-body > p.intro{margin:0 0 8px;font-size:16px;color:var(--muted)}
 
 /* book */
-.book-grid{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:start}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .book-cover{background:var(--wine);color:#fff;padding:36px 28px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:transform .5s var(--ease)}
 .book-cover:hover{transform:translateY(-4px)}
 @media(prefers-color-scheme:dark){.book-cover{background:#3A0E18}}
-.sec-black .book-cover{background:#6E1423}
 .book-cover .bc-top{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.85}
 .book-cover h3{font-family:var(--head);text-transform:none;letter-spacing:-.01em;font-size:34px;line-height:1.08;color:#fff;font-weight:800}
 .book-cover h3 em{display:block;font-family:var(--serif);font-size:18px;font-weight:500;font-style:italic;margin-top:12px;line-height:1.45}
@@ -200,11 +198,8 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .videos-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:6px}
 .videos-head h3{font-size:24px}
 .videos-head span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:right}
-.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:56px}
-.vid{margin:0;padding:22px 22px 26px 0}
-.vid + .vid{border-left:1px solid var(--line-soft);padding-left:22px}
-.vid:nth-child(4){border-left:none;padding-left:0}
-.vid:nth-child(n+4){border-top:1px solid var(--line-soft)}
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;margin-bottom:56px}
+.vid{margin:0;padding:0}
 .vid.rise.will{transition-delay:calc(var(--i,0)*70ms)}
 .vid-screen{position:relative;aspect-ratio:4/3;background:#000;overflow:hidden}
 .vid-facade{position:absolute;inset:0;width:100%;height:100%;border:none;padding:0;background:#000;cursor:pointer;display:block}
@@ -221,7 +216,7 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .vid figcaption .vid-meta i{font-style:normal;color:var(--wine)}
 
 /* media — table rows */
-.media-row{display:grid;grid-template-columns:210px 1fr;gap:28px;padding:21px 0;border-bottom:1px solid var(--line-soft);transition:background-color .3s ease}
+.media-row{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:21px 0;border-bottom:1px solid var(--line-soft);transition:background-color .3s ease}
 .media-row:first-of-type{border-top:1px solid var(--line)}
 .media-row .tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;line-height:1.6;padding-top:3px}
 .media-row .tag i{display:block;font-style:normal;color:var(--wine)}
@@ -237,7 +232,7 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .step:hover b{color:var(--wine)}
 .step h3{font-size:18px;margin-bottom:4px}
 .step p{margin:0;font-size:16px;color:var(--muted)}
-.forwhom{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:76px}
+.forwhom{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:76px}
 .forwhom h3{font-size:24px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 
 /* FAQ */
@@ -250,18 +245,18 @@ section{padding:112px 0 120px;border-top:2px solid var(--line);scroll-margin-top
 .faq summary::-webkit-details-marker{display:none}
 .faq details p{margin:0;padding:0 0 20px;color:var(--muted);font-size:16px;max-width:640px}
 
-/* CTA — black block, always. Its paper tones are pinned locally, never
+/* CTA — deep-wine block, always. Its paper tones are pinned locally, never
    read from the global palette: in dark mode --paper flips to near-black,
-   which once turned this whole band black-on-black. Wine appears once,
-   as the rule; the button hover borrows the deep wine instead. */
-.cta-band{background:#0B0B0B;color:#F4F1EA;padding:96px 0;
+   which once turned this whole band black-on-black. The rule on top is a
+   pale tint of the same wine; the button hover borrows the main field. */
+.cta-band{background:#4A0E18;color:#F4F1EA;padding:112px 0 120px;
   --ink:#F4F1EA; --muted:#A9A49A; --faint:#CFC9BE;
   --line:#F4F1EA; --line-soft:#2B2B28}
 .cta-band .cta-rule{width:56px;height:6px;background:#D98E9A;border:none;margin:0 0 24px}
 .cta-band h2{color:#F4F1EA;font-size:clamp(32px,5vw,54px);max-width:640px}
 .cta-band p{color:rgba(244,241,234,.78);max-width:540px;margin-top:18px}
-.cta-band .btn{background:#F4F1EA;color:#0B0B0B !important;border-color:#F4F1EA}
-.cta-band .btn:hover{background:#6E1423;border-color:#6E1423;color:#fff !important}
+.cta-band .btn{background:#F4F1EA;color:#4A0E18 !important;border-color:#F4F1EA}
+.cta-band .btn:hover{background:#7A1626;border-color:#7A1626;color:#fff !important}
 .cta-band .btn-ghost{background:transparent;color:#F4F1EA !important;border-color:rgba(244,241,234,.55)}
 .cta-band .btn-ghost:hover{border-color:#F4F1EA;color:#fff !important;background:rgba(244,241,234,.08)}
 .cta-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,234,.72);margin:0 0 14px}
@@ -311,10 +306,6 @@ footer a:hover{color:var(--wine)}
   .poster-title{writing-mode:horizontal-tb;font-size:clamp(54px,15vw,84px);line-height:.96;white-space:normal}
   .poster-fig{max-width:none}
   .videos{grid-template-columns:1fr 1fr}
-  .vid{padding:20px 18px 22px 0}
-  .vid + .vid{border-left:none;padding-left:0}
-  .vid:nth-child(even){border-left:1px solid var(--line-soft);padding-left:18px}
-  .vid:nth-child(n+3){border-top:1px solid var(--line-soft)}
 }
 @media(max-width:560px){
   .wrap{padding:0 20px}
@@ -336,12 +327,9 @@ footer a:hover{color:var(--wine)}
   .theme-row{grid-template-columns:1fr;gap:4px}
   .step{grid-template-columns:48px 1fr}
   .module-body li{grid-template-columns:38px 1fr}
-  .cta-band{padding:68px 0}
+  .cta-band{padding:68px 0 76px}
   .cta-band .btn{flex:1 1 100%}
   .videos{grid-template-columns:1fr}
-  .vid{padding:20px 0 24px}
-  .vid:nth-child(even){border-left:none;padding-left:0}
-  .vid:nth-child(n+2){border-top:1px solid var(--line-soft)}
   .videos-head{flex-direction:column;gap:4px}
   .videos-head span{text-align:left}
 }
@@ -410,8 +398,8 @@ footer a:hover{color:var(--wine)}
   <div class="stats" role="list">
     <div class="stat rise" role="listitem" style="--i:0"><b data-i18n="stat1.n">+23 anos</b><span data-i18n="stat1.l">de clínica psicanalítica</span></div>
     <div class="stat rise" role="listitem" style="--i:1"><b data-i18n="stat2.n">Brasil — Suécia</b><span data-i18n="stat2.l">atendimento online, pelo mundo</span></div>
-    <div class="stat rise" role="listitem" style="--i:2"><b data-i18n="stat3.n">4.033</b><span data-i18n="stat3.l">seguidores no Instagram</span></div>
-    <div class="stat rise" role="listitem" style="--i:3"><b>904</b><span data-i18n="stat4.l">publicações em @dianadahre_</span></div>
+    <div class="stat rise" role="listitem" style="--i:2"><b data-i18n="stat3.n">4.231</b><span data-i18n="stat3.l">seguidores no Instagram</span></div>
+    <div class="stat rise" role="listitem" style="--i:3"><b data-i18n="stat4.n">quase 1.000</b><span data-i18n="stat4.l">publicações em @dianadahre_</span></div>
   </div>
 </div></div>
 
@@ -420,7 +408,7 @@ footer a:hover{color:var(--wine)}
   <div class="sec-head rise"><span class="sec-num">01</span><div><h2 data-i18n="sobre.h2">Quem é Diana Dahre</h2></div></div>
   <div class="two-col rise">
     <div class="prose">
-      <p data-i18n="sobre.p1">Mary Laura Diana Dahre é psicanalista, à frente da prática Sinais da Mente. Psicanalista autônoma desde 2003, mora na Suécia e, de lá, cuida de brasileiros espalhados pelo mundo: gente que migrou, recomeçou, e carrega a distância dentro da própria história.</p>
+      <p data-i18n="sobre.p1">Diana Dahre é psicanalista, à frente da prática Sinais da Mente. Psicanalista autônoma desde 2003, mora na Suécia e, de lá, cuida de brasileiros espalhados pelo mundo: gente que migrou, recomeçou, e carrega a distância dentro da própria história.</p>
       <p data-i18n="sobre.p2">São mais de 23 anos escutando ansiedade, depressão e relacionamentos. No Instagram, fala direto para a câmera, sem julgamento e sem fórmula pronta: sobre o brasileiro no exterior, o esgotamento de quem não consegue parar, a pessoa boa que ultrapassa o próprio limite, o medo de amar depois de uma separação e o corpo que não lê datas no calendário quando precisa descansar.</p>
       <p class="muted" data-i18n="sobre.p3">Essa mesma clínica, construída paciente a paciente, é a matéria desta mentoria. Desde 2025, Diana mentora psicanalistas recém-formados. Não um método importado: o que funcionou, o que falhou e o que sustenta uma prática ao longo de duas décadas.</p>
       <div class="hero-ctas">
@@ -432,7 +420,8 @@ footer a:hover{color:var(--wine)}
       <div><dt data-i18n="dl.pratica.k">Prática</dt><dd data-i18n="dl.pratica.v">Sinais da Mente — psicanalista autônoma desde 2003 (23 anos de clínica)</dd></div>
       <div><dt data-i18n="dl.mentoria.k">Mentoria</dt><dd data-i18n="dl.mentoria.v">Desde 2025, mentora de psicanalistas recém-formados</dd></div>
       <div><dt data-i18n="dl.formacao.k">Formação</dt><dd data-i18n="dl.formacao.v">Mestrado em Psicanálise (Argentina, 2015); certificação internacional de Life Coach (2014); graduação em Educação Especial/Pedagogia (2011); pós-graduação em Saúde Mental (2009); pós-graduação em Psicanálise Clínica (2005); Gestão Hoteleira (Suíça, 1993); ICOGES (França, 1990)</dd></div>
-      <div><dt data-i18n="dl.livros.k">Livros</dt><dd data-i18n="dl.livros.v">Autora do livro sobre poliamor (2013); coautora de “O Caminho do Sucesso” (2016) e “A Arte de Ser Feliz” (2019)</dd></div>
+      <div><dt data-i18n="dl.livros.k">Livros</dt><dd data-i18n="dl.livros.v">Autora do livro sobre poliamor, “El poliamor” (2013)</dd></div>
+      <div><dt data-i18n="dl.coautoria.k">Coautoria</dt><dd data-i18n="dl.coautoria.v">Coautora de “O Caminho do Sucesso” (2016) e de “A Arte de Ser Feliz” (2019)</dd></div>
       <div><dt data-i18n="dl.lideranca.k">Liderança</dt><dd data-i18n="dl.lideranca.v">Treinamento em Liderança Positiva no Chile, na Colômbia e no Brasil (2022)</dd></div>
       <div><dt data-i18n="dl.tv.k">TV</dt><dd data-i18n="dl.tv.v">Convidada em programas nacionais da TV brasileira (2014–2020); convidada e entrevistada em programas da ESTOTV, com Rubén Torrego; comentarista recorrente de TV entre 2016 e 2018 (RedeTV, Record, RIT TV)</dd></div>
       <div><dt data-i18n="dl.conteudo.k">Conteúdo</dt><dd data-i18n="dl.conteudo.v">Criadora de conteúdo sobre psicanálise e saúde mental no Instagram desde 2020</dd></div>
@@ -451,8 +440,8 @@ footer a:hover{color:var(--wine)}
   </div>
 </div></section>
 
-<!-- 02 MENTORIA — laranja queimado -->
-<section id="mentoria" class="reveal sec-orange"><div class="wrap">
+<!-- 02 MENTORIA — vinho profundo -->
+<section id="mentoria" class="reveal sec-wine-deep"><div class="wrap">
   <div class="sec-head rise"><span class="sec-num">02</span><div><h2 data-i18n="ment.h2">Estrutura da mentoria</h2>
     <p data-i18n="ment.intro">Quatro módulos, na ordem em que uma clínica se constrói. Primeiro ela precisa existir no mundo. Depois, sustentar a escuta. Depois, ler casos. E, por baixo de tudo, Freud lido na fonte, com crítica.</p>
     <button class="expand-all" id="toggleAll" type="button">Expandir todos os módulos</button></div>
@@ -465,7 +454,7 @@ footer a:hover{color:var(--wine)}
       <li><span class="lesson-code">1.2</span><div><strong data-i18n="m1l2.t">Presença pública sem virar coach</strong><p data-i18n="m1l2.p">Conteúdo que nasce da clínica — limites, burnout, relacionamentos, imigração — do jeito que ela faz no @dianadahre_: direto, acolhedor, sem promessa milagrosa.</p></div></li>
       <li><span class="lesson-code">1.3</span><div><strong data-i18n="m1l3.t">A análise inicial de 30 minutos</strong><p data-i18n="m1l3.p">Como oferecer, conduzir e converter a primeira conversa em processo, sem vender terapia como produto.</p></div></li>
       <li><span class="lesson-code">1.4</span><div><strong data-i18n="m1l4.t">Indicação e permanência</strong><p data-i18n="m1l4.p">Por que um paciente fica, por que indica outro, e a ética do boca a boca que sustenta uma agenda por anos.</p></div></li>
-      <li><span class="lesson-code">1.5</span><div><strong data-i18n="m1l5.t">Plataforma e rotina comercial simples</strong><p data-i18n="m1l5.p">Mentorfy, agenda e Instagram organizados numa rotina leve, que não rouba o tempo da clínica.</p></div></li>
+      <li><span class="lesson-code">1.5</span><div><strong data-i18n="m1l5.t">Plataforma e rotina comercial simples</strong><p data-i18n="m1l5.p">A plataforma própria dela, a agenda e o Instagram organizados numa rotina leve, que não rouba o tempo da clínica.</p></div></li>
     </ol></div>
   </article>
 
@@ -507,8 +496,8 @@ footer a:hover{color:var(--wine)}
   </article>
 </div></section>
 
-<!-- 03 LIVRO — preto -->
-<section id="livro" class="reveal sec-black"><div class="wrap">
+<!-- 03 LIVRO — vinho -->
+<section id="livro" class="reveal sec-wine"><div class="wrap">
   <div class="sec-head rise"><span class="sec-num">03</span><div><h2 data-i18n="livro.h2">A pesquisa que virou referência</h2><p data-i18n="livro.intro">Antes de ser tema de rede social, o poliamor foi objeto de pesquisa acadêmica dela. É essa autoridade que entra no Módulo 3.</p></div></div>
   <div class="book-grid rise">
     <div class="book-cover" data-i18n-aria="livro.coverAria" aria-label="Capa tipográfica do livro sobre poliamor">
@@ -519,13 +508,14 @@ footer a:hover{color:var(--wine)}
     <div class="prose">
       <p data-i18n-html="livro.p1"><strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) nasceu como projeto de pesquisa do Mestrado em Psicanálise da Universidad Argentina John F. Kennedy.</p>
       <p data-i18n="livro.p2">O trabalho circulou para além da banca: foi citado em tese da UNIFESP (2016) e no Wiktionary, no verbete “compersão”, o termo para a alegria sentida com a felicidade do parceiro em outra relação.</p>
+      <p data-i18n="livro.p4">Além do livro de 2013, Diana é coautora de “O Caminho do Sucesso” (2016) e de “A Arte de Ser Feliz” (2019).</p>
       <p class="muted" data-i18n="livro.p3">Em novembro de 2026, Diana enviou o livro em PDF (77 páginas) para leitura e estudo. Na mentoria, esse material sustenta a discussão de casos de relacionamentos, verdade, ciúme e novas configurações amorosas, com teoria e clínica juntas.</p>
     </div>
   </div>
 </div></section>
 
-<!-- 04 MIDIA — papel quente -->
-<section id="midia" class="reveal sec-alt"><div class="wrap">
+<!-- 04 MIDIA — papel -->
+<section id="midia" class="reveal"><div class="wrap">
   <div class="sec-head rise"><span class="sec-num">04</span><div><h2 data-i18n="midia.h2">Na TV e nos encontros</h2><p data-i18n="midia.intro">Entre 2014 e 2020, Diana foi convidada em programas nacionais da televisão brasileira, levando a psicanálise para debates sobre relacionamentos, saúde e comportamento. Os vídeos dessa fase estão reunidos no canal dela no YouTube, e os principais estão aqui, para assistir sem sair da página.</p>
   <div class="hero-ctas"><a class="btn" href="https://youtube.com/@diana20573" target="_blank" rel="noopener" data-i18n="midia.ytBtn">Canal no YouTube — Diana Dahre</a><button class="btn btn-ghost" type="button" data-open-highlights><span data-i18n="cta.highlights">Ver highlights</span></button></div></div></div>
 
@@ -604,12 +594,12 @@ footer a:hover{color:var(--wine)}
 
 <!-- 05 FORMATO — vinho -->
 <section id="formato" class="reveal sec-wine"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-num">05</span><div><h2 data-i18n="form.h2">Formato da mentoria</h2><p data-i18n="form.intro">Quatro frentes que se combinam. A hospedagem da mentoria segue o caminho que a própria Diana indicou: a plataforma Mentorfy.</p></div></div>
+  <div class="sec-head rise"><span class="sec-num">05</span><div><h2 data-i18n="form.h2">Formato da mentoria</h2><p data-i18n="form.intro">Quatro frentes que se combinam. Tudo acontece na plataforma própria da Diana: encontros, estudo e materiais num só lugar.</p></div></div>
   <div class="steps rise">
     <article class="step"><b>01</b><div><h3 data-i18n="step1.h">Encontros de mentoria</h3><p data-i18n="step1.p">Encontros com Diana para trabalhar os quatro módulos, na ordem da estrutura.</p></div></article>
     <article class="step"><b>02</b><div><h3 data-i18n="step2.h">Estudo dirigido</h3><p data-i18n="step2.p">Leitura orientada dos volumes da Edição Standard Brasileira, com roteiro por módulo.</p></div></article>
     <article class="step"><b>03</b><div><h3 data-i18n="step3.h">Supervisão de casos</h3><p data-i18n="step3.p">Casos dos alunos apresentados e discutidos em grupo, com devolutiva dela.</p></div></article>
-    <article class="step"><b>04</b><div><h3 data-i18n="step4.h">Material de apoio</h3><p data-i18n="step4.p">Material de apoio aos encontros e ao estudo, reunido na plataforma Mentorfy.</p></div></article>
+    <article class="step"><b>04</b><div><h3 data-i18n="step4.h">Material de apoio</h3><p data-i18n="step4.p">Material de apoio aos encontros e ao estudo, reunido na plataforma própria dela.</p></div></article>
   </div>
 
   <div class="forwhom rise">
@@ -627,7 +617,7 @@ footer a:hover{color:var(--wine)}
     <h3 data-i18n="faq.h">Perguntas frequentes</h3>
     <details><summary data-i18n="faq1.q">Preciso já ter pacientes para entrar?</summary><p data-i18n="faq1.a">Não. O Módulo 1 existe justamente para quem está construindo a clínica. Quem já atende entra direto na consolidação: permanência, indicação e supervisão de casos.</p></details>
     <details><summary data-i18n="faq2.q">Preciso ter os 24 volumes da Imago?</summary><p data-i18n="faq2.a">O Módulo 4 trabalha sobre a Edição Standard Brasileira da Editora Imago, Volumes 1 ao 24, com estudo dirigido por blocos. Você pode acompanhar o ritmo dos blocos conforme monta sua biblioteca.</p></details>
-    <details><summary data-i18n="faq3.q">A mentoria é online?</summary><p data-i18n="faq3.a">Diana vive na Suécia e atende brasileiros pelo mundo online. A mentoria segue a mesma lógica, com encontros e material reunidos na plataforma Mentorfy.</p></details>
+    <details><summary data-i18n="faq3.q">A mentoria é online?</summary><p data-i18n="faq3.a">Diana vive na Suécia e atende brasileiros pelo mundo online. A mentoria segue a mesma lógica, com encontros e material reunidos na plataforma própria dela.</p></details>
     <details><summary data-i18n="faq4.q">Quanto custa e quando começa?</summary><p data-i18n="faq4.a">Investimento, datas e vagas são definidos por turma e informados na conversa inicial, sem valor fechado nesta página. Agende a análise inicial de 30 minutos ou chame no Instagram @dianadahre_ para receber as condições da próxima turma.</p></details>
   </div>
 </div></section>
@@ -805,15 +795,16 @@ footer a:hover{color:var(--wine)}
     'hero.divaAlt':'O divã de Freud isolado sobre o fundo vinho: coberto de tapetes persas, com almofadas de veludo e o tapete pendurado atrás dele, sem parede nem piso',
     'hero.line':'A clínica que se sustenta: <strong>pacientes, escuta, caso e Freud lido criticamente.</strong>',
     'cta.book30':'Agendar análise inicial — 30 min','cta.book':'Agendar análise inicial','cta.highlights':'Ver highlights',
-    'stat1.n':'+23 anos','stat1.l':'de clínica psicanalítica','stat2.n':'Brasil — Suécia','stat2.l':'atendimento online, pelo mundo','stat3.n':'4.033','stat3.l':'seguidores no Instagram','stat4.l':'publicações em @dianadahre_',
+    'stat1.n':'+23 anos','stat1.l':'de clínica psicanalítica','stat2.n':'Brasil — Suécia','stat2.l':'atendimento online, pelo mundo','stat3.n':'4.231','stat3.l':'seguidores no Instagram','stat4.n':'quase 1.000','stat4.l':'publicações em @dianadahre_',
     'sobre.h2':'Quem é Diana Dahre',
-    'sobre.p1':'Mary Laura Diana Dahre é psicanalista, à frente da prática Sinais da Mente. Psicanalista autônoma desde 2003, mora na Suécia e, de lá, cuida de brasileiros espalhados pelo mundo: gente que migrou, recomeçou, e carrega a distância dentro da própria história.',
+    'sobre.p1':'Diana Dahre é psicanalista, à frente da prática Sinais da Mente. Psicanalista autônoma desde 2003, mora na Suécia e, de lá, cuida de brasileiros espalhados pelo mundo: gente que migrou, recomeçou, e carrega a distância dentro da própria história.',
     'sobre.p2':'São mais de 23 anos escutando ansiedade, depressão e relacionamentos. No Instagram, fala direto para a câmera, sem julgamento e sem fórmula pronta: sobre o brasileiro no exterior, o esgotamento de quem não consegue parar, a pessoa boa que ultrapassa o próprio limite, o medo de amar depois de uma separação e o corpo que não lê datas no calendário quando precisa descansar.',
     'sobre.p3':'Essa mesma clínica, construída paciente a paciente, é a matéria desta mentoria. Desde 2025, Diana mentora psicanalistas recém-formados. Não um método importado: o que funcionou, o que falhou e o que sustenta uma prática ao longo de duas décadas.',
     'dl.pratica.k':'Prática','dl.pratica.v':'Sinais da Mente — psicanalista autônoma desde 2003 (23 anos de clínica)',
     'dl.mentoria.k':'Mentoria','dl.mentoria.v':'Desde 2025, mentora de psicanalistas recém-formados',
     'dl.formacao.k':'Formação','dl.formacao.v':'Mestrado em Psicanálise (Argentina, 2015); certificação internacional de Life Coach (2014); graduação em Educação Especial/Pedagogia (2011); pós-graduação em Saúde Mental (2009); pós-graduação em Psicanálise Clínica (2005); Gestão Hoteleira (Suíça, 1993); ICOGES (França, 1990)',
-    'dl.livros.k':'Livros','dl.livros.v':'Autora do livro sobre poliamor (2013); coautora de “O Caminho do Sucesso” (2016) e “A Arte de Ser Feliz” (2019)',
+    'dl.livros.k':'Livros','dl.livros.v':'Autora do livro sobre poliamor, “El poliamor” (2013)',
+    'dl.coautoria.k':'Coautoria','dl.coautoria.v':'Coautora de “O Caminho do Sucesso” (2016) e de “A Arte de Ser Feliz” (2019)',
     'dl.lideranca.k':'Liderança','dl.lideranca.v':'Treinamento em Liderança Positiva no Chile, na Colômbia e no Brasil (2022)',
     'dl.tv.k':'TV','dl.tv.v':'Convidada em programas nacionais da TV brasileira (2014–2020); convidada e entrevistada em programas da ESTOTV, com Rubén Torrego; comentarista recorrente de TV entre 2016 e 2018 (RedeTV, Record, RIT TV)',
     'dl.conteudo.k':'Conteúdo','dl.conteudo.v':'Criadora de conteúdo sobre psicanálise e saúde mental no Instagram desde 2020',
@@ -833,7 +824,7 @@ footer a:hover{color:var(--wine)}
     'm1l2.t':'Presença pública sem virar coach','m1l2.p':'Conteúdo que nasce da clínica — limites, burnout, relacionamentos, imigração — do jeito que ela faz no @dianadahre_: direto, acolhedor, sem promessa milagrosa.',
     'm1l3.t':'A análise inicial de 30 minutos','m1l3.p':'Como oferecer, conduzir e converter a primeira conversa em processo, sem vender terapia como produto.',
     'm1l4.t':'Indicação e permanência','m1l4.p':'Por que um paciente fica, por que indica outro, e a ética do boca a boca que sustenta uma agenda por anos.',
-    'm1l5.t':'Plataforma e rotina comercial simples','m1l5.p':'Mentorfy, agenda e Instagram organizados numa rotina leve, que não rouba o tempo da clínica.',
+    'm1l5.t':'Plataforma e rotina comercial simples','m1l5.p':'A plataforma própria dela, a agenda e o Instagram organizados numa rotina leve, que não rouba o tempo da clínica.',
     'm2.t':'Como atender','m2.s':'O setting e a escuta',
     'm2l1.t':'Primeira sessão','m2l1.p':'Contrato, enquadre, honorários, faltas, e as diferenças entre online e presencial, ditas com clareza desde o início.',
     'm2l2.t':'Escuta psicanalítica','m2l2.p':'Associação livre e atenção flutuante na prática. E o que não fazer: aconselhar, julgar, fechar o sentido cedo demais.',
@@ -858,6 +849,7 @@ footer a:hover{color:var(--wine)}
     'livro.coverAria':'Capa tipográfica do livro sobre poliamor','livro.bcTop':'Pesquisa · Psicanálise',
     'livro.p1':'<strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) nasceu como projeto de pesquisa do Mestrado em Psicanálise da Universidad Argentina John F. Kennedy.',
     'livro.p2':'O trabalho circulou para além da banca: foi citado em tese da UNIFESP (2016) e no Wiktionary, no verbete “compersão”, o termo para a alegria sentida com a felicidade do parceiro em outra relação.',
+    'livro.p4':'Além do livro de 2013, Diana é coautora de “O Caminho do Sucesso” (2016) e de “A Arte de Ser Feliz” (2019).',
     'livro.p3':'Em novembro de 2026, Diana enviou o livro em PDF (77 páginas) para leitura e estudo. Na mentoria, esse material sustenta a discussão de casos de relacionamentos, verdade, ciúme e novas configurações amorosas, com teoria e clínica juntas.',
     'midia.h2':'Na TV e nos encontros',
     'midia.intro':'Entre 2014 e 2020, Diana foi convidada em programas nacionais da televisão brasileira, levando a psicanálise para debates sobre relacionamentos, saúde e comportamento. Os vídeos dessa fase estão reunidos no canal dela no YouTube, e os principais estão aqui, para assistir sem sair da página.',
@@ -879,17 +871,17 @@ footer a:hover{color:var(--wine)}
     'mr8.tag':'Dezembro de 2016','mr8.p':'Painelista no painel sobre saúde e felicidade, levando a leitura psicanalítica para um público amplo.',
     'mr9.tag':'Produto anterior','mr9.p':'Experiência anterior com produto digital em saúde mental, anterior a esta mentoria.',
     'midia.foot':'Os vídeos das participações na TV estão no canal <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> no YouTube.',
-    'form.h2':'Formato da mentoria','form.intro':'Quatro frentes que se combinam. A hospedagem da mentoria segue o caminho que a própria Diana indicou: a plataforma Mentorfy.',
+    'form.h2':'Formato da mentoria','form.intro':'Quatro frentes que se combinam. Tudo acontece na plataforma própria da Diana: encontros, estudo e materiais num só lugar.',
     'step1.h':'Encontros de mentoria','step1.p':'Encontros com Diana para trabalhar os quatro módulos, na ordem da estrutura.',
     'step2.h':'Estudo dirigido','step2.p':'Leitura orientada dos volumes da Edição Standard Brasileira, com roteiro por módulo.',
     'step3.h':'Supervisão de casos','step3.p':'Casos dos alunos apresentados e discutidos em grupo, com devolutiva dela.',
-    'step4.h':'Material de apoio','step4.p':'Material de apoio aos encontros e ao estudo, reunido na plataforma Mentorfy.',
+    'step4.h':'Material de apoio','step4.p':'Material de apoio aos encontros e ao estudo, reunido na plataforma própria dela.',
     'for.h':'Para quem é','for.p':'Psicanalistas, psicólogos e terapeutas em início de clínica, ou em fase de consolidação, que querem pacientes sem depender de sorte, escuta sem improviso e teoria com lastro no texto de Freud.',
     'notfor.h':'Para quem não é','notfor.p':'Quem procura fórmula rápida de captação, promessa de agenda cheia em 30 dias ou resumo de Freud sem ler Freud. Esta mentoria exige leitura, caso e tempo, como a clínica exige.',
     'faq.h':'Perguntas frequentes',
     'faq1.q':'Preciso já ter pacientes para entrar?','faq1.a':'Não. O Módulo 1 existe justamente para quem está construindo a clínica. Quem já atende entra direto na consolidação: permanência, indicação e supervisão de casos.',
     'faq2.q':'Preciso ter os 24 volumes da Imago?','faq2.a':'O Módulo 4 trabalha sobre a Edição Standard Brasileira da Editora Imago, Volumes 1 ao 24, com estudo dirigido por blocos. Você pode acompanhar o ritmo dos blocos conforme monta sua biblioteca.',
-    'faq3.q':'A mentoria é online?','faq3.a':'Diana vive na Suécia e atende brasileiros pelo mundo online. A mentoria segue a mesma lógica, com encontros e material reunidos na plataforma Mentorfy.',
+    'faq3.q':'A mentoria é online?','faq3.a':'Diana vive na Suécia e atende brasileiros pelo mundo online. A mentoria segue a mesma lógica, com encontros e material reunidos na plataforma própria dela.',
     'faq4.q':'Quanto custa e quando começa?','faq4.a':'Investimento, datas e vagas são definidos por turma e informados na conversa inicial, sem valor fechado nesta página. Agende a análise inicial de 30 minutos ou chame no Instagram @dianadahre_ para receber as condições da próxima turma.',
     'cta.label':'Próximo passo','cta.h2':'Sua clínica pode se sustentar. Começa com uma conversa.',
     'cta.p':'Agende a análise inicial de 30 minutos com Diana ou fale com ela no Instagram. É nessa conversa que você recebe formato, investimento e as condições da próxima turma da mentoria.',
@@ -907,15 +899,16 @@ footer a:hover{color:var(--wine)}
     'hero.divaAlt':'Freud’s couch isolated on the wine background: covered in Persian rugs, with velvet cushions and the rug hanging behind it, no wall and no floor',
     'hero.line':'The practice that sustains itself: <strong>patients, listening, the case, and Freud read critically.</strong>',
     'cta.book30':'Book the initial analysis — 30 min','cta.book':'Book the initial analysis','cta.highlights':'Watch highlights',
-    'stat1.n':'23+ years','stat1.l':'of psychoanalytic practice','stat2.n':'Brazil — Sweden','stat2.l':'online sessions, worldwide','stat3.n':'4,033','stat3.l':'followers on Instagram','stat4.l':'posts on @dianadahre_',
+    'stat1.n':'23+ years','stat1.l':'of psychoanalytic practice','stat2.n':'Brazil — Sweden','stat2.l':'online sessions, worldwide','stat3.n':'4,231','stat3.l':'followers on Instagram','stat4.n':'almost 1,000','stat4.l':'posts on @dianadahre_',
     'sobre.h2':'Who is Diana Dahre',
-    'sobre.p1':'Mary Laura Diana Dahre is a psychoanalyst, head of the Sinais da Mente practice. In independent practice since 2003, she lives in Sweden and, from there, looks after Brazilians spread across the world: people who migrated, started over, and carry distance inside their own story.',
+    'sobre.p1':'Diana Dahre is a psychoanalyst, head of the Sinais da Mente practice. In independent practice since 2003, she lives in Sweden and, from there, looks after Brazilians spread across the world: people who migrated, started over, and carry distance inside their own story.',
     'sobre.p2':'It is more than 23 years of listening to anxiety, depression and relationships. On Instagram she speaks straight to the camera, with no judgment and no ready-made formula: about Brazilians abroad, the exhaustion of those who cannot stop, the good person who goes past their own limit, the fear of loving after a separation, and the body that does not read calendar dates when it needs to rest.',
     'sobre.p3':'That same practice, built patient by patient, is the substance of this mentorship. Since 2025, Diana has mentored newly qualified psychoanalysts. Not an imported method: what worked, what failed, and what sustains a practice over two decades.',
     'dl.pratica.k':'Practice','dl.pratica.v':'Sinais da Mente — psychoanalyst in independent practice since 2003 (23 years of clinical practice)',
     'dl.mentoria.k':'Mentorship','dl.mentoria.v':'Since 2025, mentor to newly qualified psychoanalysts',
     'dl.formacao.k':'Training','dl.formacao.v':'Master’s in Psychoanalysis (Argentina, 2015); international Life Coach certification (2014); degree in Special Education/Pedagogy (2011); postgraduate qualification in Mental Health (2009); postgraduate qualification in Clinical Psychoanalysis (2005); Hotel Management (Switzerland, 1993); ICOGES (France, 1990)',
-    'dl.livros.k':'Books','dl.livros.v':'Author of the book on polyamory (2013); co-author of “O Caminho do Sucesso” (2016) and “A Arte de Ser Feliz” (2019)',
+    'dl.livros.k':'Books','dl.livros.v':'Author of the book on polyamory, “El poliamor” (2013)',
+    'dl.coautoria.k':'Co-authorship','dl.coautoria.v':'Co-author of “O Caminho do Sucesso” (2016) and “A Arte de Ser Feliz” (2019)',
     'dl.lideranca.k':'Leadership','dl.lideranca.v':'Training in Positive Leadership in Chile, Colombia and Brazil (2022)',
     'dl.tv.k':'TV','dl.tv.v':'Guest on Brazilian national TV programmes (2014–2020); guest and interviewee on ESTOTV programmes, with Rubén Torrego; recurring TV commentator between 2016 and 2018 (RedeTV, Record, RIT TV)',
     'dl.conteudo.k':'Content','dl.conteudo.v':'Creator of content on psychoanalysis and mental health on Instagram since 2020',
@@ -935,7 +928,7 @@ footer a:hover{color:var(--wine)}
     'm1l2.t':'A public presence without becoming a coach','m1l2.p':'Content that is born from the practice — limits, burnout, relationships, immigration — the way she does it at @dianadahre_: direct, welcoming, no miracle promises.',
     'm1l3.t':'The 30-minute initial analysis','m1l3.p':'How to offer, conduct and turn the first conversation into a process, without selling therapy as a product.',
     'm1l4.t':'Referral and continuity','m1l4.p':'Why a patient stays, why they refer someone else, and the ethics of the word of mouth that sustains a schedule for years.',
-    'm1l5.t':'Platform and a simple business routine','m1l5.p':'Mentorfy, calendar and Instagram organized into a light routine that does not steal time from the practice.',
+    'm1l5.t':'Platform and a simple business routine','m1l5.p':'Her own platform, calendar and Instagram organized into a light routine that does not steal time from the practice.',
     'm2.t':'How to see patients','m2.s':'The setting and the listening',
     'm2l1.t':'First session','m2l1.p':'Contract, setting, fees, missed sessions, and the differences between online and in person, stated clearly from the start.',
     'm2l2.t':'Psychoanalytic listening','m2l2.p':'Free association and free-floating attention in practice. And what not to do: advise, judge, close the meaning too early.',
@@ -960,6 +953,7 @@ footer a:hover{color:var(--wine)}
     'livro.coverAria':'Typographic cover of the book on polyamory','livro.bcTop':'Research · Psychoanalysis',
     'livro.p1':'<strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) began as a research project in the Master’s in Psychoanalysis at Universidad Argentina John F. Kennedy.',
     'livro.p2':'The work travelled beyond the examination board: it was cited in a UNIFESP thesis (2016) and in Wiktionary, in the entry “compersão”, the term for the joy felt at a partner’s happiness in another relationship.',
+    'livro.p4':'Beyond the 2013 book, Diana is co-author of “O Caminho do Sucesso” (2016) and “A Arte de Ser Feliz” (2019).',
     'livro.p3':'In November 2026, Diana sent the book as a PDF (77 pages) for reading and study. In the mentorship, this material grounds the discussion of cases involving relationships, truth, jealousy and new configurations of love, with theory and practice together.',
     'midia.h2':'On TV and at events',
     'midia.intro':'Between 2014 and 2020, Diana was a guest on Brazilian national television programmes, bringing psychoanalysis to debates about relationships, health and behaviour. The videos from that period are gathered on her YouTube channel, and the main ones are here, to watch without leaving this page.',
@@ -981,17 +975,17 @@ footer a:hover{color:var(--wine)}
     'mr8.tag':'December 2016','mr8.p':'Panellist on the health and happiness panel, bringing the psychoanalytic reading to a wide audience.',
     'mr9.tag':'Earlier product','mr9.p':'Earlier experience with a digital product in mental health, before this mentorship.',
     'midia.foot':'The videos of her TV appearances are on the <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> channel on YouTube.',
-    'form.h2':'Mentorship format','form.intro':'Four fronts that combine. The mentorship is hosted along the path Diana herself indicated: the Mentorfy platform.',
+    'form.h2':'Mentorship format','form.intro':'Four fronts that combine. Everything happens on Diana’s own platform: sessions, study and materials in one place.',
     'step1.h':'Mentorship sessions','step1.p':'Sessions with Diana to work through the four modules, in the order of the structure.',
     'step2.h':'Guided study','step2.p':'Guided reading of the Brazilian Standard Edition volumes, with a route map for each module.',
     'step3.h':'Case supervision','step3.p':'Students’ cases presented and discussed in the group, with her feedback.',
-    'step4.h':'Support material','step4.p':'Material supporting the sessions and the study, gathered on the Mentorfy platform.',
+    'step4.h':'Support material','step4.p':'Material supporting the sessions and the study, gathered on her own platform.',
     'for.h':'Who it is for','for.p':'Psychoanalysts, psychologists and therapists starting their practice, or consolidating it, who want patients without depending on luck, listening without improvisation, and theory grounded in Freud’s text.',
     'notfor.h':'Who it is not for','notfor.p':'Anyone looking for a quick client-acquisition formula, the promise of a full schedule in 30 days, or a summary of Freud without reading Freud. This mentorship demands reading, cases and time, as the practice demands.',
     'faq.h':'Frequently asked questions',
     'faq1.q':'Do I need to have patients already to join?','faq1.a':'No. Module 1 exists precisely for those who are building their practice. Those who already see patients go straight into consolidation: continuity, referrals and case supervision.',
     'faq2.q':'Do I need to own the 24 Imago volumes?','faq2.a':'Module 4 works from the Brazilian Standard Edition by Editora Imago, Volumes 1 to 24, with guided study in blocks. You can follow the pace of the blocks as you build your library.',
-    'faq3.q':'Is the mentorship online?','faq3.a':'Diana lives in Sweden and sees Brazilians around the world online. The mentorship follows the same logic, with sessions and material gathered on the Mentorfy platform.',
+    'faq3.q':'Is the mentorship online?','faq3.a':'Diana lives in Sweden and sees Brazilians around the world online. The mentorship follows the same logic, with sessions and material gathered on her own platform.',
     'faq4.q':'How much does it cost, and when does it start?','faq4.a':'Investment, dates and places are set for each cohort and shared in the initial conversation; there is no fixed price on this page. Book the 30-minute initial analysis or message her on Instagram @dianadahre_ to receive the conditions for the next cohort.',
     'cta.label':'Next step','cta.h2':'Your practice can sustain itself. It starts with a conversation.',
     'cta.p':'Book the 30-minute initial analysis with Diana or talk to her on Instagram. That conversation is where you receive the format, the investment and the conditions for the next mentorship cohort.',
@@ -1009,15 +1003,16 @@ footer a:hover{color:var(--wine)}
     'hero.divaAlt':'El diván de Freud aislado sobre el fondo vino: cubierto de alfombras persas, con cojines de terciopelo y la alfombra colgada detrás de él, sin pared ni suelo',
     'hero.line':'La clínica que se sostiene: <strong>pacientes, escucha, caso y Freud leído críticamente.</strong>',
     'cta.book30':'Agendar el análisis inicial — 30 min','cta.book':'Agendar el análisis inicial','cta.highlights':'Ver momentos destacados',
-    'stat1.n':'+23 años','stat1.l':'de clínica psicoanalítica','stat2.n':'Brasil — Suecia','stat2.l':'atención en línea, por el mundo','stat3.n':'4.033','stat3.l':'seguidores en Instagram','stat4.l':'publicaciones en @dianadahre_',
+    'stat1.n':'+23 años','stat1.l':'de clínica psicoanalítica','stat2.n':'Brasil — Suecia','stat2.l':'atención en línea, por el mundo','stat3.n':'4.231','stat3.l':'seguidores en Instagram','stat4.n':'casi 1.000','stat4.l':'publicaciones en @dianadahre_',
     'sobre.h2':'Quién es Diana Dahre',
-    'sobre.p1':'Mary Laura Diana Dahre es psicoanalista, al frente de la práctica Sinais da Mente. Psicoanalista autónoma desde 2003, vive en Suecia y, desde allí, atiende a brasileños repartidos por el mundo: personas que migraron, volvieron a empezar y llevan la distancia dentro de su propia historia.',
+    'sobre.p1':'Diana Dahre es psicoanalista, al frente de la práctica Sinais da Mente. Psicoanalista autónoma desde 2003, vive en Suecia y, desde allí, atiende a brasileños repartidos por el mundo: personas que migraron, volvieron a empezar y llevan la distancia dentro de su propia historia.',
     'sobre.p2':'Son más de 23 años escuchando ansiedad, depresión y relaciones. En Instagram habla directo a la cámara, sin juzgar y sin fórmulas prefabricadas: sobre el brasileño en el exterior, el agotamiento de quien no logra parar, la persona buena que supera su propio límite, el miedo a amar después de una separación y el cuerpo que no lee fechas en el calendario cuando necesita descansar.',
     'sobre.p3':'Esa misma clínica, construida paciente a paciente, es la materia de esta mentoría. Desde 2025, Diana mentora a psicoanalistas recién formados. No un método importado: lo que funcionó, lo que falló y lo que sostiene una práctica a lo largo de dos décadas.',
     'dl.pratica.k':'Práctica','dl.pratica.v':'Sinais da Mente — psicoanalista autónoma desde 2003 (23 años de clínica)',
     'dl.mentoria.k':'Mentoría','dl.mentoria.v':'Desde 2025, mentora de psicoanalistas recién formados',
     'dl.formacao.k':'Formación','dl.formacao.v':'Maestría en Psicoanálisis (Argentina, 2015); certificación internacional de Life Coach (2014); graduación en Educación Especial/Pedagogía (2011); posgrado en Salud Mental (2009); posgrado en Psicoanálisis Clínico (2005); Gestión Hotelera (Suiza, 1993); ICOGES (Francia, 1990)',
-    'dl.livros.k':'Libros','dl.livros.v':'Autora del libro sobre el poliamor (2013); coautora de “O Caminho do Sucesso” (2016) y “A Arte de Ser Feliz” (2019)',
+    'dl.livros.k':'Libros','dl.livros.v':'Autora del libro sobre el poliamor, “El poliamor” (2013)',
+    'dl.coautoria.k':'Coautoría','dl.coautoria.v':'Coautora de “O Caminho do Sucesso” (2016) y de “A Arte de Ser Feliz” (2019)',
     'dl.lideranca.k':'Liderazgo','dl.lideranca.v':'Formación en Liderazgo Positivo en Chile, Colombia y Brasil (2022)',
     'dl.tv.k':'TV','dl.tv.v':'Invitada en programas nacionales de la TV brasileña (2014–2020); invitada y entrevistada en programas de ESTOTV, con Rubén Torrego; comentarista recurrente de TV entre 2016 y 2018 (RedeTV, Record, RIT TV)',
     'dl.conteudo.k':'Contenido','dl.conteudo.v':'Creadora de contenido sobre psicoanálisis y salud mental en Instagram desde 2020',
@@ -1037,7 +1032,7 @@ footer a:hover{color:var(--wine)}
     'm1l2.t':'Presencia pública sin volverse coach','m1l2.p':'Contenido que nace de la clínica — límites, burnout, relaciones, inmigración — como ella lo hace en @dianadahre_: directo, acogedor, sin promesas milagrosas.',
     'm1l3.t':'El análisis inicial de 30 minutos','m1l3.p':'Cómo ofrecer, conducir y convertir la primera conversación en un proceso, sin vender la terapia como un producto.',
     'm1l4.t':'Recomendación y permanencia','m1l4.p':'Por qué un paciente se queda, por qué recomienda a otro, y la ética del boca a boca que sostiene una agenda durante años.',
-    'm1l5.t':'Plataforma y rutina comercial simple','m1l5.p':'Mentorfy, agenda e Instagram organizados en una rutina ligera, que no roba tiempo a la clínica.',
+    'm1l5.t':'Plataforma y rutina comercial simple','m1l5.p':'Su plataforma propia, la agenda e Instagram organizados en una rutina ligera, que no roba tiempo a la clínica.',
     'm2.t':'Cómo atender','m2.s':'El encuadre y la escucha',
     'm2l1.t':'Primera sesión','m2l1.p':'Contrato, encuadre, honorarios, faltas, y las diferencias entre lo en línea y lo presencial, dichas con claridad desde el inicio.',
     'm2l2.t':'Escucha psicoanalítica','m2l2.p':'Asociación libre y atención flotante en la práctica. Y lo que no hay que hacer: aconsejar, juzgar, cerrar el sentido demasiado pronto.',
@@ -1062,6 +1057,7 @@ footer a:hover{color:var(--wine)}
     'livro.coverAria':'Portada tipográfica del libro sobre el poliamor','livro.bcTop':'Investigación · Psicoanálisis',
     'livro.p1':'<strong>“El poliamor – Relacionamentos de verdades o verdades de un relacionamento”</strong> (2013) nació como proyecto de investigación de la Maestría en Psicoanálisis de la Universidad Argentina John F. Kennedy.',
     'livro.p2':'El trabajo circuló más allá del tribunal: fue citado en una tesis de la UNIFESP (2016) y en el Wikcionario, en la entrada “compersão”, el término para la alegría que se siente ante la felicidad de la pareja en otra relación.',
+    'livro.p4':'Además del libro de 2013, Diana es coautora de “O Caminho do Sucesso” (2016) y de “A Arte de Ser Feliz” (2019).',
     'livro.p3':'En noviembre de 2026, Diana envió el libro en PDF (77 páginas) para lectura y estudio. En la mentoría, ese material sostiene la discusión de casos de relaciones, verdad, celos y nuevas configuraciones amorosas, con teoría y clínica juntas.',
     'midia.h2':'En la TV y en los encuentros',
     'midia.intro':'Entre 2014 y 2020, Diana fue invitada en programas nacionales de la televisión brasileña, llevando el psicoanálisis a debates sobre relaciones, salud y comportamiento. Los videos de esa etapa están reunidos en su canal de YouTube, y los principales están aquí, para verlos sin salir de la página.',
@@ -1083,17 +1079,17 @@ footer a:hover{color:var(--wine)}
     'mr8.tag':'Diciembre de 2016','mr8.p':'Panelista en el panel sobre salud y felicidad, llevando la lectura psicoanalítica a un público amplio.',
     'mr9.tag':'Producto anterior','mr9.p':'Experiencia anterior con un producto digital en salud mental, anterior a esta mentoría.',
     'midia.foot':'Los videos de sus participaciones en TV están en el canal <a href="https://youtube.com/@diana20573" target="_blank" rel="noopener"><strong>Diana Dahre — @diana20573</strong></a> en YouTube.',
-    'form.h2':'Formato de la mentoría','form.intro':'Cuatro frentes que se combinan. La mentoría se aloja por el camino que la propia Diana indicó: la plataforma Mentorfy.',
+    'form.h2':'Formato de la mentoría','form.intro':'Cuatro frentes que se combinan. Todo sucede en la plataforma propia de Diana: encuentros, estudio y materiales en un solo lugar.',
     'step1.h':'Encuentros de mentoría','step1.p':'Encuentros con Diana para trabajar los cuatro módulos, en el orden de la estructura.',
     'step2.h':'Estudio dirigido','step2.p':'Lectura guiada de los volúmenes de la Edición Standard Brasileña, con una ruta por módulo.',
     'step3.h':'Supervisión de casos','step3.p':'Casos de los alumnos presentados y discutidos en grupo, con su devolución.',
-    'step4.h':'Material de apoyo','step4.p':'Material de apoyo a los encuentros y al estudio, reunido en la plataforma Mentorfy.',
+    'step4.h':'Material de apoyo','step4.p':'Material de apoyo a los encuentros y al estudio, reunido en su plataforma propia.',
     'for.h':'Para quién es','for.p':'Psicoanalistas, psicólogos y terapeutas que inician su clínica, o están en fase de consolidación, que quieren pacientes sin depender de la suerte, escucha sin improvisación y teoría con respaldo en el texto de Freud.',
     'notfor.h':'Para quién no es','notfor.p':'Quien busca una fórmula rápida de captación, la promesa de una agenda llena en 30 días o un resumen de Freud sin leer a Freud. Esta mentoría exige lectura, casos y tiempo, como la clínica exige.',
     'faq.h':'Preguntas frecuentes',
     'faq1.q':'¿Necesito ya tener pacientes para entrar?','faq1.a':'No. El Módulo 1 existe justamente para quien está construyendo su clínica. Quien ya atiende entra directo en la consolidación: permanencia, recomendación y supervisión de casos.',
     'faq2.q':'¿Necesito tener los 24 volúmenes de Imago?','faq2.a':'El Módulo 4 trabaja sobre la Edición Standard Brasileña de la Editora Imago, Volúmenes 1 al 24, con estudio dirigido por bloques. Puedes seguir el ritmo de los bloques a medida que armas tu biblioteca.',
-    'faq3.q':'¿La mentoría es en línea?','faq3.a':'Diana vive en Suecia y atiende en línea a brasileños por el mundo. La mentoría sigue la misma lógica, con encuentros y material reunidos en la plataforma Mentorfy.',
+    'faq3.q':'¿La mentoría es en línea?','faq3.a':'Diana vive en Suecia y atiende en línea a brasileños por el mundo. La mentoría sigue la misma lógica, con encuentros y material reunidos en su plataforma propia.',
     'faq4.q':'¿Cuánto cuesta y cuándo empieza?','faq4.a':'La inversión, las fechas y los cupos se definen por grupo y se informan en la conversación inicial, sin un valor cerrado en esta página. Agenda el análisis inicial de 30 minutos o escríbele por Instagram @dianadahre_ para recibir las condiciones del próximo grupo.',
     'cta.label':'Próximo paso','cta.h2':'Tu clínica puede sostenerse. Empieza con una conversación.',
     'cta.p':'Agenda el análisis inicial de 30 minutos con Diana o háblale por Instagram. En esa conversación recibes el formato, la inversión y las condiciones del próximo grupo de la mentoría.',
