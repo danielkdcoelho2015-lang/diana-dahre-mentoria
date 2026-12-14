@@ -1,0 +1,22 @@
+# robots.txt — Diana Dahre / Sinais da Mente
+# Todos os crawlers são bem-vindos, incluindo os de IA.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://danielkdcoelho2015-lang.github.io/diana-dahre-mentoria/sitemap.xml
